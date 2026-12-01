@@ -1581,6 +1581,18 @@ body.modal-open{overflow:hidden}
           <summary data-i18n="faq.q8">Does it work on a phone?</summary>
           <div class="faq-a" data-i18n="faq.a8">The interface fits a 390 px phone screen and every tool opens there, but large batches are easier on a desktop. Files are built at full resolution either way, so a phone export is the same file a laptop would make.</div>
         </details>
+        <details>
+          <summary data-i18n="faq.q9">Does the export really make my file 300 DPI?</summary>
+          <div class="faq-a" data-i18n="faq.a9">The exporter writes a 300 DPI resolution value into the JPEG's file information so a print shop knows which physical size the file is meant for. It does not add pixels. If your artwork is smaller than the size you are printing, the print stays soft whatever the tag says — start from artwork big enough for your largest size (about 4800 × 6000 px for a 16 × 20 in print).</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q10">Is the 4×6 layout a shipping label?</summary>
+          <div class="faq-a" data-i18n="faq.a10">No. The 4×6 sheet is a thank-you card / packing slip template you print and put in the parcel with the item — a note, care instructions, a reorder code. It is not a carrier label: there is no barcode, address block or carrier field, and no postal service will take it as shipping. Use the label your carrier (or Etsy / Shopify) issues for postage.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q11">What does “unlimited” actually mean?</summary>
+          <div class="faq-a" data-i18n="faq.a11">CSV Bridge and the size-and-care cards have no row limit, no export limit and no daily cap, on the free plan too. The real ceiling is the memory your browser gives the tab: a very large order file or a batch of heavy photos can slow the page down or run out of memory. If that happens, split the file and run it in parts — nothing is uploaded, so nothing is lost.</div>
+        </details>
       </div>
     </div>
   </section>
@@ -1837,10 +1849,10 @@ var I18N = {
     "t3.qrNote": "Scan the QR with your own phone before you print a batch. Printed density and paper both change how a scanner reads it.",
     "t3.dlOne": "Download card · PNG",
     "t3.fmtA4": "A4 4-up sheet",
-    "t3.fmtLabel": "4×6 thermal label",
+    "t3.fmtLabel": "4×6 thank-you card",
     "t3.dlLabel": "Download 4×6 label · PNG",
     "t3.dlLabels": "Order CSV → labels ZIP",
-    "t3.labelNote": "1200 × 1800 px at 300 DPI — Rollo, Dymo and most 4×6 thermal printers.",
+    "t3.labelNote": "1200 × 1800 px at 300 DPI — prints on Rollo, Dymo and most 4×6 thermal printers. A thank-you card to pack with the order, not a carrier shipping label.",
     "t3.labelDims": "4 × 6 in · 1200 × 1800 px · 300 DPI",
     "t3.cardDims": "A6 card · 1240 × 1754 px · A4 sheet 4-up 2480 × 3508",
     "t3.batchLabels": "{n} orders · {n} 4×6 labels, packed into one ZIP.",
@@ -2036,7 +2048,7 @@ var I18N = {
     "price.p1": "All five print ratios, one ZIP, print-ready filenames",
     "price.p2": "2000 px watermarked preview saved to file",
     "price.p3": "Crop offset per ratio, so faces and text keep their place",
-    "price.p4": "Order CSV → A4 sheets or 4×6 thermal labels",
+    "price.p4": "Order CSV → A4 sheets or 4×6 thank-you cards",
     "price.p5": "30 photos per batch, one ZIP",
     "price.p6": "CSV Bridge and size cards stay free for everyone",
     "price.p7": "The same key on any browser you use",
@@ -2052,7 +2064,7 @@ var I18N = {
     "faq.q3": "Will the QR code actually scan?",
     "faq.a3": "Yes — it is a standard QR code, encoded in this page without any outside library. It opens your shop link with the discount code attached, never a review-for-reward offer. Scan the card on your screen with your own phone before printing a batch, because printer density and paper change how a scanner reads it.",
     "faq.q4": "What does the launch pass include?",
-    "faq.a4": "The three repeat-work tools open without limits: five print ratios and all six files in one ZIP, A4 sheets or 4×6 thermal labels from a whole order file, and 30 photos per batch. CSV Bridge and the size-and-care cards are free for everyone, pass or not. It is one payment, and the key is stored in the browser you enter it in.",
+    "faq.a4": "The three repeat-work tools open without limits: five print ratios and all six files in one ZIP, A4 sheets or 4×6 thank-you cards from a whole order file, and 30 photos per batch. CSV Bridge and the size-and-care cards are free for everyone, pass or not. It is one payment, and the key is stored in the browser you enter it in.",
     "faq.q5": "How do I get and enter a key?",
     "faq.a5": "A key looks like SELLER-PRO-26. Open the PRO window from any locked button, paste the key and press Unlock. It saves to this browser only, so keep the receipt — you can enter the same key in another browser whenever you need it.",
     "faq.q6": "What happens to the price later?",
@@ -2061,6 +2073,12 @@ var I18N = {
     "faq.a7": "Yes, for shops you run or work for. The files are yours to publish, but the licence does not give you rights to artwork, photos or product text you did not create or license — and each marketplace has its own rules about digital downloads.",
     "faq.q8": "Does it work on a phone?",
     "faq.a8": "The interface fits a 390 px phone screen and every tool opens there, but large batches are easier on a desktop. Files are built at full resolution either way, so a phone export is the same file a laptop would make.",
+    "faq.q9": "Does the export really make my file 300 DPI?",
+    "faq.a9": "The exporter writes a 300 DPI resolution value into the JPEG's file information so a print shop knows which physical size the file is meant for. It does not add pixels. If your artwork is smaller than the size you are printing, the print stays soft whatever the tag says — start from artwork big enough for your largest size (about 4800 × 6000 px for a 16 × 20 in print).",
+    "faq.q10": "Is the 4×6 layout a shipping label?",
+    "faq.a10": "No. The 4×6 sheet is a thank-you card / packing slip template you print and put in the parcel with the item — a note, care instructions, a reorder code. It is not a carrier label: there is no barcode, address block or carrier field, and no postal service will take it as shipping. Use the label your carrier (or Etsy / Shopify) issues for postage.",
+    "faq.q11": "What does “unlimited” actually mean?",
+    "faq.a11": "CSV Bridge and the size-and-care cards have no row limit, no export limit and no daily cap, on the free plan too. The real ceiling is the memory your browser gives the tab: a very large order file or a batch of heavy photos can slow the page down or run out of memory. If that happens, split the file and run it in parts — nothing is uploaded, so nothing is lost.",
 
     "foot.note": "Five tools for marketplace sellers. Everything runs in your browser, in English or Korean.",
     "foot.copy": "© 2026 SellerKit Global. Files you make are yours; the artwork inside them must be yours too.",
@@ -2071,9 +2089,11 @@ var I18N = {
     "modal.per": "one time",
     "modal.l1": "All five print ratios, six files in one ZIP",
     "modal.l2": "2000 px watermarked preview, saved",
-    "modal.l3": "Order CSV → A4 sheets or 4×6 thermal labels",
+    "modal.l3": "Order CSV → A4 sheets or 4×6 thank-you cards",
     "modal.l4": "30 photos per batch, one ZIP",
-    "modal.checkout": "Continue to checkout — $19",
+    "modal.checkout": "Continue to Gumroad checkout — $19",
+    "modal.checkoutOpening": "Opening the Gumroad checkout in a new tab. If nothing opens, use this link:",
+    "modal.checkoutBtnOpening": "Opening Gumroad…",
     "modal.haveKey": "Already have a key?",
     "modal.unlock": "Unlock",
     "modal.checkoutLive": "Checkout opens at launch. This build is the product itself — the Gumroad and Littly links are connected when the shop goes live.",
@@ -2286,10 +2306,10 @@ var I18N = {
     "t3.qrNote": "여러 장을 인쇄하기 전에 휴대폰으로 QR을 직접 스캔해 보세요. 인쇄 진하기와 종이에 따라 스캔 결과가 달라집니다.",
     "t3.dlOne": "카드 저장 · PNG",
     "t3.fmtA4": "A4 4분할 시트",
-    "t3.fmtLabel": "4×6 열전사 라벨",
+    "t3.fmtLabel": "4×6 감사 카드",
     "t3.dlLabel": "4×6 라벨 저장 · PNG",
     "t3.dlLabels": "주문 CSV → 라벨 ZIP",
-    "t3.labelNote": "300 DPI 기준 1200 × 1800 px — Rollo, Dymo 등 4×6 열전사 프린터 규격.",
+    "t3.labelNote": "300 DPI 기준 1200 × 1800 px — Rollo, Dymo 등 4×6 열전사 프린터로 인쇄할 수 있습니다. 상품과 함께 포장에 넣는 감사 카드이며, 택배 송장이 아닙니다.",
     "t3.labelDims": "4 × 6인치 · 1200 × 1800 px · 300 DPI",
     "t3.cardDims": "A6 카드 · 1240 × 1754 px · A4 시트 4분할 2480 × 3508",
     "t3.batchLabels": "주문 {n}건 · 4×6 라벨 {n}장을 ZIP 하나로 만듭니다.",
@@ -2485,7 +2505,7 @@ var I18N = {
     "price.p1": "다섯 인쇄 비율, ZIP 하나, 인쇄용 파일 이름까지",
     "price.p2": "2000 px 워터마크 미리보기 파일 저장",
     "price.p3": "비율별 크롭 위치 조정 — 얼굴과 글자가 제자리에",
-    "price.p4": "주문 CSV → A4 시트 또는 4×6 열전사 라벨",
+    "price.p4": "주문 CSV → A4 시트 또는 4×6 감사 카드",
     "price.p5": "한 묶음에 사진 30장, ZIP 하나",
     "price.p6": "CSV 브리지와 사이즈 카드는 모두에게 무료",
     "price.p7": "쓰는 브라우저마다 같은 키로 열기",
@@ -2501,7 +2521,7 @@ var I18N = {
     "faq.q3": "QR이 실제로 스캔되나요?",
     "faq.a3": "됩니다. 외부 라이브러리 없이 이 페이지에서 만드는 표준 QR 코드입니다. 상점 주소에 할인 코드를 붙인 링크이며, 리뷰 대가로 혜택을 주는 문구는 넣지 않습니다. 여러 장을 인쇄하기 전에 화면의 카드를 휴대폰으로 직접 스캔해 보세요. 프린터 진하기와 종이에 따라 스캔 결과가 달라집니다.",
     "faq.q4": "런칭 이용권에 무엇이 들어 있나요?",
-    "faq.a4": "반복 작업이 많은 세 도구가 제한 없이 열립니다. 다섯 인쇄 비율과 6개 파일 ZIP, 주문 파일 전체로 만드는 A4 시트와 4×6 열전사 라벨, 한 묶음 사진 30장입니다. CSV 브리지와 사이즈·케어 카드는 이용권과 상관없이 무료입니다. 한 번 결제이고, 키는 입력한 브라우저에 저장됩니다.",
+    "faq.a4": "반복 작업이 많은 세 도구가 제한 없이 열립니다. 다섯 인쇄 비율과 6개 파일 ZIP, 주문 파일 전체로 만드는 A4 시트와 4×6 감사 카드, 한 묶음 사진 30장입니다. CSV 브리지와 사이즈·케어 카드는 이용권과 상관없이 무료입니다. 한 번 결제이고, 키는 입력한 브라우저에 저장됩니다.",
     "faq.q5": "키는 어떻게 받고 넣나요?",
     "faq.a5": "키는 SELLER-PRO-26 같은 형태입니다. 잠긴 버튼에서 PRO 창을 열어 키를 붙여 넣고 열기 버튼을 누르면 됩니다. 이 브라우저에만 저장되니 영수증을 보관하세요. 다른 브라우저에서도 같은 키를 넣으면 됩니다.",
     "faq.q6": "나중에 가격이 어떻게 되나요?",
@@ -2510,6 +2530,12 @@ var I18N = {
     "faq.a7": "직접 운영하거나 일하는 상점이라면 됩니다. 만든 파일은 게시해도 되지만, 직접 만들거나 사용 허가를 받지 않은 작품·사진·상품 문구에 대한 권리는 생기지 않습니다. 디지털 상품에 대한 규정은 마켓마다 다르니 각 마켓 정책도 확인하세요.",
     "faq.q8": "휴대폰에서도 되나요?",
     "faq.a8": "화면은 390 px 휴대폰 폭에 맞춰져 있고 모든 도구가 열립니다. 다만 많은 양을 한꺼번에 다루는 작업은 컴퓨터가 편합니다. 파일은 어느 쪽에서 만들어도 같은 해상도로 나옵니다.",
+    "faq.q9": "내보내면 정말 300 DPI 파일이 되나요?",
+    "faq.a9": "JPEG 파일 정보에 300 DPI 해상도 값을 기록해, 인쇄소가 이 파일을 어느 크기로 인쇄하면 되는지 알 수 있게 합니다. 픽셀을 늘려 주지는 않습니다. 원본 그림이 인쇄하려는 크기보다 작으면 이 값과 상관없이 흐리게 나옵니다. 가장 크게 파는 사이즈에 맞는 원본으로 시작하세요. 16 × 20인치 인쇄라면 4800 × 6000 px 정도가 필요합니다.",
+    "faq.q10": "4×6 레이아웃은 택배 송장인가요?",
+    "faq.a10": "아닙니다. 4×6 시트는 상품과 함께 포장에 넣는 감사 카드·패킹 슬립 템플릿입니다. 감사 인사, 관리 안내, 재구매 코드를 넣는 용도입니다. 운송장이 아니어서 바코드·주소 칸·택배사 항목이 없고, 어느 우편·택배사도 이 파일로 발송 접수를 받지 않습니다. 발송용 라벨은 택배사나 Etsy·Shopify가 발급하는 것을 쓰세요.",
+    "faq.q11": "‘무제한 무료’는 어디까지인가요?",
+    "faq.a11": "CSV 브리지와 사이즈·케어 카드는 행 수 제한, 내보내기 횟수 제한, 하루 사용 한도가 없습니다. 무료 요금제에서도 마음껏 쓰실 수 있습니다. 실제 한도는 브라우저가 이 탭에 주는 메모리입니다. 주문 파일이 아주 크거나(수십만 행) 사진 한 장의 용량이 크면 페이지가 느려지거나 메모리가 부족해질 수 있습니다. 그럴 때는 파일을 나눠 여러 번 실행하세요. 업로드되는 것은 없고 데이터가 사라지지도 않습니다.",
 
     "foot.note": "마켓 셀러를 위한 다섯 가지 도구. 영어와 한국어로, 브라우저 안에서만 동작합니다.",
     "foot.copy": "© 2026 SellerKit Global. 만든 파일은 당신의 것입니다. 그 안의 작품도 당신의 것이어야 합니다.",
@@ -2520,9 +2546,11 @@ var I18N = {
     "modal.per": "한 번 결제",
     "modal.l1": "다섯 인쇄 비율, 6개 파일을 ZIP 하나로",
     "modal.l2": "2000 px 워터마크 미리보기 저장",
-    "modal.l3": "주문 CSV → A4 시트 또는 4×6 열전사 라벨",
+    "modal.l3": "주문 CSV → A4 시트 또는 4×6 감사 카드",
     "modal.l4": "한 묶음에 사진 30장, ZIP 하나",
-    "modal.checkout": "결제하고 받기 — 14,900원",
+    "modal.checkout": "Gumroad로 결제 — $19 (결제 시 원화 환산)",
+    "modal.checkoutOpening": "Gumroad 결제 페이지를 새 탭에서 엽니다. 열리지 않으면 이 링크를 눌러 주세요:",
+    "modal.checkoutBtnOpening": "Gumroad 여는 중…",
     "modal.haveKey": "이미 키가 있나요?",
     "modal.unlock": "열기",
     "modal.checkoutLive": "결제 링크는 판매를 시작할 때 연결됩니다. 지금 빌드는 제품 자체이고, Gumroad와 리틀리 주소는 상점을 열 때 붙습니다.",
@@ -2584,6 +2612,7 @@ var SK = (function(){
   var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var PRO_CODE = 'SELLER-PRO-26';
+  var CHECKOUT_URL = 'https://kkotthreads.gumroad.com/l/sellerkit-global';
   var STORE_PRO = 'sellerkit.pro';
   var DEMO = new URLSearchParams(location.search).get('demo') === '1';
   var DATE_KEY = 'sellerkit.size.day';
@@ -3256,11 +3285,16 @@ var SK = (function(){
       if (ev.key === 'Escape' && !modal.hidden) closeModal();
     });
     $('#checkoutBtn').addEventListener('click', function(){
-      $('#checkoutNote').textContent = t('modal.checkoutLive');
+      var note = $('#checkoutNote');
       var b = $('#checkoutBtn');
       var was = b.textContent;
-      b.textContent = LANG === 'ko' ? '리틀리 · Gumroad 준비 중' : 'Littly · Gumroad link pending';
+      b.textContent = t('modal.checkoutBtnOpening');
       setTimeout(function(){ b.textContent = was; }, 2600);
+      var win = null;
+      try { win = window.open(CHECKOUT_URL, '_blank', 'noopener'); } catch (e) { win = null; }
+      note.innerHTML = escapeHtml(t('modal.checkoutOpening')) +
+        ' <a href="' + CHECKOUT_URL + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(CHECKOUT_URL) + '</a>';
+      if (!win) note.setAttribute('data-fallback', '1'); else note.removeAttribute('data-fallback');
     });
 
     document.body.classList.toggle('is-pro', state.pro);

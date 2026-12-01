@@ -3,9 +3,11 @@
 Five seller tools in one single-file web app for Etsy / Shopify / eBay sellers and Korean sellers shipping abroad.
 `index.html` is the whole product: no build step, no CDN, no server, no account.
 
+- **Live site:** <https://0227kkot-dev.github.io/sellerkit-global/>
+- **Live checkout (Gumroad):** <https://kkotthreads.gumroad.com/l/sellerkit-global> — $19 USD, one payment, 30-day money-back guarantee
 - **Live file:** `index.html` (single file, ~405 KB, fonts embedded as base64)
 - **Source parts:** `parts/` → assembled by `build.py`
-- **Tests:** `test/round1.py`, `test/round2.py`, `test/round3.py` (Playwright + Chromium headless)
+- **Tests:** `test/round1.py`, `test/round2.py`, `test/round3.py`, `test/checkout_faq.py` (Playwright + Chromium headless)
 
 ## The five tabs
 
@@ -13,7 +15,7 @@ Five seller tools in one single-file web app for Etsy / Shopify / eBay sellers a
 |---|---|---|
 | **Print pack** — 5 print ratios at 300 DPI, crop offset per ratio, watermarked preview | 2:3 file | all five files + 6-file ZIP |
 | **CSV Bridge** — eBay/Etsy export → Shopify product CSV | every row, unlimited | same (free for everyone) |
-| **Shop QR & thank-you card** — A6 card or 4×6 thermal label, packing slip, discount code | one card or label | order CSV → A4 4-up sheets or a label per order |
+| **Shop QR & thank-you card** — A6 card or 4×6 thank-you card / packing slip, discount code | one card or 4×6 | order CSV → A4 4-up sheets or a 4×6 card per order |
 | **Size & care card** — inch ↔ cm, care symbols, three themes, 1080×1080 | every theme, unlimited | same (free for everyone) |
 | **Batch photo sorter** — rotate, mosaic over price tags, item groups, rename | 4 photos | 30 photos + ZIP, 2000/1500/original px, JPG quality |
 
@@ -21,8 +23,9 @@ Five seller tools in one single-file web app for Etsy / Shopify / eBay sellers a
 
 - **No network at runtime.** No fetch, no CDN, no analytics, no external font or image. The only data URIs are the embedded fonts and the favicon. `test/round1.py` fails if any request leaves the page.
 - **PRO key:** `SELLER-PRO-26`, saved in `localStorage` (`sellerkit.pro`). The hint only appears with `?demo=1`.
-- **Checkout buttons are placeholders.** They explain that the Gumroad / Littly links are connected at launch; nothing is charged.
-- **Price message:** "Launch Price $19 · Regular $39 (Price increasing soon)" / "런칭 특가 14,900원 · 정가 39,000원 (곧 인상 예정)". One payment, no subscription.
+- **Checkout button is live.** `#checkoutBtn` in the PRO window opens the Gumroad product in a new tab (`CHECKOUT_URL` in `parts/04_app_core.js`), in both languages, and prints the URL as a fallback link. Nothing is charged inside the page.
+- **Price message:** "Launch Price $19 · Regular $39 (Price increasing soon)" / "런칭 특가 14,900원 · 정가 39,000원 (곧 인상 예정)". One payment, no subscription. Gumroad charges in USD ($19); the Korean strings still quote the 14,900원 sticker price.
+- **Three clarifications kept in the FAQ** (added after review): 300 DPI is a file tag and does not add pixels; the 4×6 layout is a thank-you card / packing slip, not a carrier shipping label; "unlimited" means no row or export limit, bounded only by the browser's memory.
 - **Print exports carry 300 DPI** in the JFIF APP0 header (`art_2x3_24x36in_300dpi.jpg`).
 - **QR codes are generated in-page** (byte mode, ECC M, versions 1–20, mask chosen by penalty score). No library.
 - **Review wording:** the QR card never offers a reward for a review — the discount is a plain thank-you, per Etsy's rules.
@@ -44,6 +47,7 @@ export LD_LIBRARY_PATH=/workspace/.cache/chrome/sysroot/usr/lib/x86_64-linux-gnu
 python3 test/round1.py      # every feature with real files (75 checks)
 python3 test/round2.py      # free limits, edge cases, EN/KO, 390 px mobile (52 checks)
 python3 test/round3.py      # buyer journey, QR decoding, deliverable screenshots (43 checks)
+python3 test/checkout_faq.py  # Gumroad checkout wiring + the three clarification FAQs, EN/KO (15 checks)
 ```
 
 Round 3 writes the report screenshots to `/workspace/downloads/sellerkit-global-{landing,ko,csv,qr}.png`.
