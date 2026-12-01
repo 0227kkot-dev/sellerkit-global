@@ -5,6 +5,7 @@ Five seller tools in one single-file web app for Etsy / Shopify / eBay sellers a
 
 - **Live site:** <https://0227kkot-dev.github.io/sellerkit-global/>
 - **Live checkout (Gumroad):** <https://kkotthreads.gumroad.com/l/sellerkit-global> — $19 USD, one payment, 30-day money-back guarantee
+- **Free lead magnet (Gumroad):** <https://kkotthreads.gumroad.com/l/free-seller-tools> — $0 / pay what you want, points at the two free tools and upsells the launch pass
 - **Live file:** `index.html` (single file, ~405 KB, fonts embedded as base64)
 - **Source parts:** `parts/` → assembled by `build.py`
 - **Tests:** `test/round1.py`, `test/round2.py`, `test/round3.py`, `test/checkout_faq.py` (Playwright + Chromium headless)
