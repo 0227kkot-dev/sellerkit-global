@@ -1,0 +1,72 @@
+# SellerKit Global
+
+Five seller tools in one single-file web app for Etsy / Shopify / eBay sellers and Korean sellers shipping abroad.
+`index.html` is the whole product: no build step, no CDN, no server, no account.
+
+- **Live file:** `index.html` (single file, ~405 KB, fonts embedded as base64)
+- **Source parts:** `parts/` → assembled by `build.py`
+- **Tests:** `test/round1.py`, `test/round2.py`, `test/round3.py` (Playwright + Chromium headless)
+
+## The five tabs
+
+| Tab | Free | Launch pass (PRO) |
+|---|---|---|
+| **Print pack** — 5 print ratios at 300 DPI, crop offset per ratio, watermarked preview | 2:3 file | all five files + 6-file ZIP |
+| **CSV Bridge** — eBay/Etsy export → Shopify product CSV | every row, unlimited | same (free for everyone) |
+| **Shop QR & thank-you card** — A6 card or 4×6 thermal label, packing slip, discount code | one card or label | order CSV → A4 4-up sheets or a label per order |
+| **Size & care card** — inch ↔ cm, care symbols, three themes, 1080×1080 | every theme, unlimited | same (free for everyone) |
+| **Batch photo sorter** — rotate, mosaic over price tags, item groups, rename | 4 photos | 30 photos + ZIP, 2000/1500/original px, JPG quality |
+
+## Facts the UI must keep true
+
+- **No network at runtime.** No fetch, no CDN, no analytics, no external font or image. The only data URIs are the embedded fonts and the favicon. `test/round1.py` fails if any request leaves the page.
+- **PRO key:** `SELLER-PRO-26`, saved in `localStorage` (`sellerkit.pro`). The hint only appears with `?demo=1`.
+- **Checkout buttons are placeholders.** They explain that the Gumroad / Littly links are connected at launch; nothing is charged.
+- **Price message:** "Launch Price $19 · Regular $39 (Price increasing soon)" / "런칭 특가 14,900원 · 정가 39,000원 (곧 인상 예정)". One payment, no subscription.
+- **Print exports carry 300 DPI** in the JFIF APP0 header (`art_2x3_24x36in_300dpi.jpg`).
+- **QR codes are generated in-page** (byte mode, ECC M, versions 1–20, mask chosen by penalty score). No library.
+- **Review wording:** the QR card never offers a reward for a review — the discount is a plain thank-you, per Etsy's rules.
+- **Brand preset** (`sellerkit.brand`) feeds the print watermark, the QR card's shop name/URL and the size card's shop name.
+- Files are prepared at up to 2000 px on the long side in the photo sorter unless another size is chosen.
+
+## Build
+
+```bash
+python3 build.py            # parts/ → index.html
+```
+
+`build.py` concatenates `parts/00…07` files in order (fonts → CSS → body → i18n → core → tools → init) and writes the single HTML file.
+
+## Test
+
+```bash
+export LD_LIBRARY_PATH=/workspace/.cache/chrome/sysroot/usr/lib/x86_64-linux-gnu
+python3 test/round1.py      # every feature with real files (75 checks)
+python3 test/round2.py      # free limits, edge cases, EN/KO, 390 px mobile (52 checks)
+python3 test/round3.py      # buyer journey, QR decoding, deliverable screenshots (43 checks)
+```
+
+Round 3 writes the report screenshots to `/workspace/downloads/sellerkit-global-{landing,ko,csv,qr}.png`.
+Tests decode generated QR codes with OpenCV, read JPEG DPI with Pillow, and unzip every archive.
+
+## Layout
+
+```
+index.html        built single-file app
+build.py          parts → index.html
+parts/
+  fonts.css       Inter + Instrument Serif (base64, no network)
+  01_style.css    design system 
+  02_body.html    markup (bilingual via data-i18n keys)
+  03_i18n.js      EN/KO dictionaries
+  04_app_core.js  i18n plumbing, ZIP writer, QR encoder, licence, brand preset
+  05_tools_a.js   Print pack + CSV Bridge
+  06_tools_b.js   QR cards, size & care, photo sorter
+  07_init.js      boot
+test/             Playwright suites, fixtures, screenshots
+```
+
+## Privacy
+
+Everything runs in the page. The tools read files with the File, Image and Canvas APIs only; closing the tab discards them.
+`localStorage` holds just three things: the licence flag, the language, and the optional brand preset.
