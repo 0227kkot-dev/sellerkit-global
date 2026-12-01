@@ -344,6 +344,20 @@ textarea.inp{height:auto;padding:9px 11px;line-height:1.5;resize:vertical;min-he
 .note-line svg{width:12px;height:12px;flex:none;margin-top:2px}
 .action-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
+/* framed room mockup */
+.mockup-card{gap:10px}
+.mockup-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.mockup-head > div:first-child{flex:1 1 200px;min-width:0}
+.mockup-head h4{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.mockup-head .rail-note{padding:0;background:none;font-size:11.5px;line-height:1.5;margin:0}
+.mockup-head .seg{margin-left:auto;flex:none}
+.mockup-body{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mockup-stage{position:relative;flex:0 0 auto;width:min(340px,100%)}
+.mockup-stage canvas{display:block;width:100%;height:auto;border-radius:8px;outline:1px solid rgba(28,27,24,.10);outline-offset:-1px;box-shadow:0 20px 36px -24px rgba(28,27,24,.5)}
+.mockup-stage .stage-badge{left:9px;bottom:8px}
+.mockup-side{flex:1 1 190px;min-width:170px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.mockup-side .btn{justify-content:center}
+
 /* ratio list */
 .ratio-list{display:flex;flex-direction:column;gap:6px}
 .ratio-card{
@@ -948,7 +962,7 @@ body.modal-open{overflow:hidden}
           <div class="tool-head">
             <div class="th-copy">
               <h3><span data-i18n="t1.title">Print pack &amp; watermark</span></h3>
-              <p data-i18n="t1.sub">One artwork in, five print ratios out at 300 DPI, plus a watermarked listing preview — all in a single ZIP. Nothing is uploaded.</p>
+              <p data-i18n="t1.sub">One artwork in, five print ratios at 300 DPI plus a watermarked listing preview and a framed room mockup — all in a single ZIP. Nothing is uploaded.</p>
             </div>
             <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t1.freeChip">2:3 free</span><span class="chip" data-i18n="t1.proChip">PRO: all five</span></div>
           </div>
@@ -959,7 +973,7 @@ body.modal-open{overflow:hidden}
             <p data-i18n="t1.dropSub">JPG, PNG or WEBP · up to 60 MB · 600 px or larger</p>
             <div class="row-act">
               <button class="btn btn-primary btn-sm" id="t1Choose" data-i18n="t1.choose">Choose an image</button>
-              <button class="btn btn-outline btn-sm" id="t1Sample" data-i18n="t1.sample">Try the sample</button>
+              <button class="btn btn-outline btn-sm" id="t1Sample" data-i18n="t1.sample">Try sample artwork</button>
             </div>
             <p class="dz-privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="t1.privacy">Decoded in this tab, never uploaded</span></p>
             <input type="file" id="t1File" accept="image/jpeg,image/png,image/webp" hidden>
@@ -1040,9 +1054,30 @@ body.modal-open{overflow:hidden}
                 <p class="note-line" id="t1Note"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="t1.noteFill">Fill trims the edges so the art covers the whole sheet. Fit keeps every pixel and pads with white.</span></p>
                 <div class="action-row">
                   <button class="btn btn-primary" id="t1DlOne">Download 2:3 · JPG</button>
-                  <button class="btn btn-outline" id="t1DlZip">All 6 files · ZIP</button>
+                  <button class="btn btn-outline" id="t1DlZip">All 7 files · ZIP</button>
                 </div>
                 <p class="note-line"><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n-html="t1.fileNote">Files are named after your upload, for example <b>my-art-2x3.jpg</b>, and packed without compression.</span></p>
+
+                <div class="rail-card mockup-card" id="t1MockCard">
+                  <div class="mockup-head">
+                    <div>
+                      <h4 data-i18n="t1.mockTitle">Framed room mockup</h4>
+                      <p class="rail-note" data-i18n="t1.mockNote">Your art in a warm living-room frame — a 2000 × 2000 px listing image. Preview is free.</p>
+                    </div>
+                    <div class="seg" id="t1Frame" role="group" aria-label="Frame colour">
+                      <button type="button" data-v="wood" aria-pressed="true" data-i18n="t1.frameWood">Wood</button>
+                      <button type="button" data-v="black" aria-pressed="false" data-i18n="t1.frameBlack">Black</button>
+                      <button type="button" data-v="white" aria-pressed="false" data-i18n="t1.frameWhite">White</button>
+                    </div>
+                  </div>
+                  <div class="mockup-body">
+                    <div class="mockup-stage"><canvas id="t1Mock" width="10" height="10" aria-label="Framed room mockup preview"></canvas><span class="stage-badge" id="t1MockBadge">2000 × 2000 px</span></div>
+                    <div class="mockup-side">
+                      <button class="btn btn-outline btn-sm" id="t1DlMock">Download mockup · JPG</button>
+                      <p class="rail-note" data-i18n="t1.mockZip">PRO also packs it into the ZIP as the seventh file.</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1310,7 +1345,7 @@ body.modal-open{overflow:hidden}
               <h3><span data-i18n="t5.title">Batch photo sorter</span></h3>
               <p data-i18n="t5.sub">Turn a messy camera-roll batch into listing photos: rotate in one press, paint over price tags and labels with a mosaic brush, split the batch into item groups, and get files named item-01_1.jpg, item-01_2.jpg and so on.</p>
             </div>
-            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t5.freeChip">2 photos free</span><span class="chip" data-i18n="t5.proChip">PRO: 30 + ZIP</span></div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t5.freeChip">8 photos free</span><span class="chip" data-i18n="t5.proChip">PRO: 30 + ZIP</span></div>
           </div>
 
           <div class="dz" id="t5Drop" style="margin-bottom:12px">
@@ -1411,7 +1446,7 @@ body.modal-open{overflow:hidden}
           <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r1p">All five + ZIP</span></div>
         </div>
         <div class="cmp-row">
-          <div class="t"><span data-i18n="cmp.r2">Watermarked preview</span><small data-i18n="cmp.r2s">2000 px listing image</small></div>
+          <div class="t"><span data-i18n="cmp.r2">Listing images</span><small data-i18n="cmp.r2s">preview + framed room mockup</small></div>
           <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r2f">On screen</span></div>
           <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r2p">Saved to file</span></div>
         </div>
@@ -1456,7 +1491,7 @@ body.modal-open{overflow:hidden}
         <div class="feat">
           <span class="fi"><svg aria-hidden="true"><use href="#i-print"/></svg></span>
           <h3 data-i18n="feat.f1t">One artwork, five print ratios</h3>
-          <p data-i18n="feat.f1p">2:3, 3:4, 4:5, ISO and 11:14 at 300 DPI, cropped or padded your way, with a watermarked preview for the gallery.</p>
+          <p data-i18n="feat.f1p">2:3, 3:4, 4:5, ISO and 11:14 at 300 DPI, cropped or padded your way, with a watermarked preview and a framed room mockup for the gallery.</p>
         </div>
         <div class="feat">
           <span class="fi"><svg aria-hidden="true"><use href="#i-table"/></svg></span>
@@ -1503,11 +1538,11 @@ body.modal-open{overflow:hidden}
           <p class="pc-sub" data-i18n="price.freeSub">Everything you need to finish one small listing today.</p>
           <ul class="feature-list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f1">2:3 print file at 300 DPI</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f2">Watermarked preview on screen</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f2">Watermarked preview and framed mockup on screen</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f3">CSV Bridge — every row, free</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f4">Size &amp; care cards — every theme, free</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f5">One QR card: A4 sheet or 4×6 label</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f6">Four photos in the batch sorter</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f6">Eight photos in the batch sorter</span></li>
           </ul>
           <a class="btn btn-outline btn-block" href="#app" data-i18n="price.freeCta">Start with the free tools</a>
         </div>
@@ -1526,8 +1561,8 @@ body.modal-open{overflow:hidden}
             <span id="priceBadge" data-i18n="price.badge">Limited launch deal · Future new users will move to a $9.99/mo subscription</span>
           </div>
           <ul class="feature-list">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p1">All five print ratios, one ZIP, print-ready filenames</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p2">2000 px watermarked preview saved to file</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p1">All five print ratios plus the framed mockup, one ZIP</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p2">2000 px watermarked preview and framed mockup saved to file</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p3">Crop offset per ratio, so faces and text keep their place</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p4">Order CSV → A4 sheets or 4×6 thermal labels</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p5">30 photos per batch, one ZIP</span></li>
@@ -1563,7 +1598,7 @@ body.modal-open{overflow:hidden}
         </details>
         <details>
           <summary data-i18n="faq.q4">What does the launch pass include?</summary>
-          <div class="faq-a" data-i18n="faq.a4">All three card themes, unlimited CSV rows, A4 sheets from a whole order file, all six print files in one ZIP, 30 photos per batch, and unlimited size cards. It is one payment, and the key is stored in the browser you enter it in.</div>
+          <div class="faq-a" data-i18n="faq.a4">All three card themes, unlimited CSV rows, A4 sheets from a whole order file, all seven print files (five ratios, the watermarked preview and the framed mockup) in one ZIP, 30 photos per batch, and unlimited size cards. It is one payment, and the key is stored in the browser you enter it in.</div>
         </details>
         <details>
           <summary data-i18n="faq.q5">How do I get and enter a key?</summary>
@@ -1732,17 +1767,22 @@ var I18N = {
     "tab.photoSub": "Batch rename + ZIP",
 
     "t1.title": "Print pack & watermark",
-    "t1.sub": "One artwork in, five print ratios out at 300 DPI, plus a watermarked listing preview — all in a single ZIP. Nothing is uploaded.",
+    "t1.sub": "One artwork in, five print ratios at 300 DPI plus a watermarked listing preview and a framed room mockup — all in a single ZIP. Nothing is uploaded.",
     "t1.freeChip": "2:3 free",
     "t1.proChip": "PRO: all five",
     "t1.dropTitle": "Drop your artwork here",
     "t1.dropSub": "JPG, PNG or WEBP · up to 60 MB · 600 px or larger",
     "t1.choose": "Choose an image",
-    "t1.sample": "Try the sample",
+    "t1.sample": "Try sample artwork",
     "t1.privacy": "Decoded in this tab, never uploaded",
     "t1.replace": "Replace",
     "t1.ratios": "Print ratios",
     "t1.railNote": "Every ratio previews free. The 2:3 file downloads free; the other four unlock with PRO.",
+    "t1.offsetTitle": "Crop position",
+    "t1.offsetH": "Horizontal",
+    "t1.offsetV": "Vertical",
+    "t1.offsetReset": "Reset to centre",
+    "t1.offsetNote": "Fill mode only. 0% is left or top, 50% is centre, 100% is right or bottom.",
     "t1.wmTitle": "Listing watermark",
     "t1.wmText": "Shop name",
     "t1.wmStyle": "Style",
@@ -1763,10 +1803,19 @@ var I18N = {
     "t1.badgePct": "Preview · {p}% of file",
     "t1.dlOne": "Download {r} · JPG",
     "t1.unlock": "Unlock {r} — {price}",
-    "t1.dlZip": "All 6 files · ZIP",
-    "t1.packing": "Packing {i} of 6…",
+    "t1.dlZip": "All 7 files · ZIP",
+    "t1.packing": "Packing {i} of 7…",
     "t1.loaded": "Loaded {f}. Pick a ratio below.",
     "t1.ratioName": "{r} ratio",
+    "t1.mockTitle": "Framed room mockup",
+    "t1.mockNote": "Your art in a warm living-room frame on a real shelf — one 2000 × 2000 px listing image. The preview is free.",
+    "t1.frameWood": "Wood",
+    "t1.frameBlack": "Black",
+    "t1.frameWhite": "White",
+    "t1.mockBadge": "2000 × 2000 px",
+    "t1.mockDl": "Download mockup · JPG",
+    "t1.mockDlFree": "Unlock mockup · PRO",
+    "t1.mockZip": "PRO also packs it into the ZIP as the seventh file.",
 
     "t2.title": "CSV Bridge",
     "t2.sub": "Turn an eBay or Etsy export into Shopify's product CSV. Columns are matched by name, prices and stock carry over, and nothing is guessed silently — check the preview before you download.",
@@ -1986,8 +2035,8 @@ var I18N = {
     "cmp.r1s": "5 ratios at 300 DPI",
     "cmp.r1f": "2:3 file only",
     "cmp.r1p": "All five + ZIP",
-    "cmp.r2": "Watermarked preview",
-    "cmp.r2s": "2000 px listing image",
+    "cmp.r2": "Listing images",
+    "cmp.r2s": "preview + framed room mockup",
     "cmp.r2f": "On screen",
     "cmp.r2p": "Saved to file",
     "cmp.r3": "CSV Bridge",
@@ -2015,7 +2064,7 @@ var I18N = {
     "feat.h2": "The jobs that eat a listing afternoon.",
     "feat.p": "Each tab replaces a folder of half-finished files with one export. They share a language switch, a licence, and the same promise: your files stay on your device.",
     "feat.f1t": "One artwork, five print ratios",
-    "feat.f1p": "2:3, 3:4, 4:5, ISO and 11:14 at 300 DPI, cropped or padded your way, with a watermarked preview for the gallery.",
+    "feat.f1p": "2:3, 3:4, 4:5, ISO and 11:14 at 300 DPI, cropped or padded your way, with a watermarked preview and a framed room mockup for the gallery.",
     "feat.f2t": "Marketplace CSV, rewritten",
     "feat.f2p": "eBay and Etsy export columns matched to Shopify's product CSV, with price and stock carried across and a row-by-row preview.",
     "feat.f3t": "A QR that brings them back",
@@ -2034,7 +2083,7 @@ var I18N = {
     "price.forever": "forever",
     "price.freeSub": "Everything you need to finish one small listing today.",
     "price.f1": "2:3 print file at 300 DPI",
-    "price.f2": "Watermarked preview on screen",
+    "price.f2": "Watermarked preview and framed mockup on screen",
     "price.f3": "CSV Bridge — every row, free",
     "price.f4": "Size & care cards — every theme, free",
     "price.f5": "One QR card: A4 sheet or 4×6 label",
@@ -2045,8 +2094,8 @@ var I18N = {
     "price.once": "one time",
     "price.proSub": "Unlocks every tab on this browser, for as long as the pass exists.",
     "price.badge": "Launch Price $19 · Regular $39 (Price increasing soon)",
-    "price.p1": "All five print ratios, one ZIP, print-ready filenames",
-    "price.p2": "2000 px watermarked preview saved to file",
+    "price.p1": "All five print ratios plus the framed mockup, one ZIP",
+    "price.p2": "2000 px watermarked preview and framed mockup saved to file",
     "price.p3": "Crop offset per ratio, so faces and text keep their place",
     "price.p4": "Order CSV → A4 sheets or 4×6 thank-you cards",
     "price.p5": "30 photos per batch, one ZIP",
@@ -2064,7 +2113,7 @@ var I18N = {
     "faq.q3": "Will the QR code actually scan?",
     "faq.a3": "Yes — it is a standard QR code, encoded in this page without any outside library. It opens your shop link with the discount code attached, never a review-for-reward offer. Scan the card on your screen with your own phone before printing a batch, because printer density and paper change how a scanner reads it.",
     "faq.q4": "What does the launch pass include?",
-    "faq.a4": "The three repeat-work tools open without limits: five print ratios and all six files in one ZIP, A4 sheets or 4×6 thank-you cards from a whole order file, and 30 photos per batch. CSV Bridge and the size-and-care cards are free for everyone, pass or not. It is one payment, and the key is stored in the browser you enter it in.",
+    "faq.a4": "The three repeat-work tools open without limits: five print ratios, a watermarked preview and a framed room mockup — seven files in one ZIP — A4 sheets or 4×6 thank-you cards from a whole order file, and 30 photos per batch. CSV Bridge and the size-and-care cards are free for everyone, pass or not. It is one payment, and the key is stored in the browser you enter it in.",
     "faq.q5": "How do I get and enter a key?",
     "faq.a5": "A key looks like SELLER-PRO-26. Open the PRO window from any locked button, paste the key and press Unlock. It saves to this browser only, so keep the receipt — you can enter the same key in another browser whenever you need it.",
     "faq.q6": "What happens to the price later?",
@@ -2111,7 +2160,7 @@ var I18N = {
     "toast.overSize": "That file is over 60 MB. Save a smaller copy and try again.",
     "toast.badImageType": "Use a JPG, PNG or WEBP image.",
     "toast.encodeFail": "The file could not be built. Try a smaller image.",
-    "toast.sampleMade": "Sample artwork generated in the tab.",
+    "toast.sampleMade": "Sample artwork generated in the tab — try the ratios and the mockup.",
     "toast.busy": "Working…",
     "common.close": "Close",
     "common.image": "Image",
@@ -2189,17 +2238,22 @@ var I18N = {
     "tab.photoSub": "일괄 이름 + ZIP",
 
     "t1.title": "인쇄팩 & 워터마크",
-    "t1.sub": "작품 하나를 넣으면 300 DPI 기준 다섯 가지 인쇄 비율과 워터마크를 넣은 리스팅용 미리보기까지 ZIP 하나로 나옵니다. 업로드는 없습니다.",
+    "t1.sub": "작품 하나를 넣으면 300 DPI 기준 다섯 가지 인쇄 비율에 워터마크를 넣은 리스팅용 미리보기와 거실 액자 목업까지 ZIP 하나로 나옵니다. 업로드는 없습니다.",
     "t1.freeChip": "2:3 무료",
     "t1.proChip": "PRO: 다섯 비율 전체",
     "t1.dropTitle": "작품 이미지를 여기로 끌어다 놓으세요",
     "t1.dropSub": "JPG, PNG, WEBP · 최대 60 MB · 600 px 이상",
     "t1.choose": "이미지 고르기",
-    "t1.sample": "샘플로 해보기",
+    "t1.sample": "샘플 그림으로 해보기",
     "t1.privacy": "이 탭 안에서만 열리고, 업로드되지 않습니다",
     "t1.replace": "다른 이미지",
     "t1.ratios": "인쇄 비율",
     "t1.railNote": "미리보기는 다섯 비율 모두 무료입니다. 2:3 파일은 무료로 내려받고, 나머지 네 비율은 PRO에서 열립니다.",
+    "t1.offsetTitle": "자르는 위치",
+    "t1.offsetH": "가로",
+    "t1.offsetV": "세로",
+    "t1.offsetReset": "가운데로 되돌리기",
+    "t1.offsetNote": "꽉 채우기에서만 됩니다. 0%는 왼쪽·위, 50%는 가운데, 100%는 오른쪽·아래입니다.",
     "t1.wmTitle": "리스팅 워터마크",
     "t1.wmText": "상점 이름",
     "t1.wmStyle": "모양",
@@ -2220,10 +2274,19 @@ var I18N = {
     "t1.badgePct": "미리보기 · 원본의 {p}%",
     "t1.dlOne": "{r} 내려받기 · JPG",
     "t1.unlock": "{r} 열기 — {price}",
-    "t1.dlZip": "6개 파일 모두 · ZIP",
-    "t1.packing": "묶는 중 {i}/6…",
+    "t1.dlZip": "7개 파일 모두 · ZIP",
+    "t1.packing": "묶는 중 {i}/7…",
     "t1.loaded": "{f} 파일을 불러왔습니다. 아래에서 비율을 고르세요.",
     "t1.ratioName": "{r} 비율",
+    "t1.mockTitle": "거실 액자 목업",
+    "t1.mockNote": "따뜻한 거실 벽과 선반 위 액자에 작품을 넣은 2000 × 2000 px 리스팅 이미지입니다. 미리보기는 무료입니다.",
+    "t1.frameWood": "우드",
+    "t1.frameBlack": "블랙",
+    "t1.frameWhite": "화이트",
+    "t1.mockBadge": "2000 × 2000 px",
+    "t1.mockDl": "목업 내려받기 · JPG",
+    "t1.mockDlFree": "목업 열기 · PRO",
+    "t1.mockZip": "PRO는 ZIP 일곱 번째 파일로 함께 묶습니다.",
 
     "t2.title": "CSV 브리지",
     "t2.sub": "eBay나 Etsy에서 내려받은 파일을 Shopify 상품 CSV로 바꿉니다. 열 이름을 기준으로 맞추고 가격과 재고를 그대로 옮기며, 추측한 값은 미리보기에 드러납니다. 내려받기 전에 표를 확인하세요.",
@@ -2443,8 +2506,8 @@ var I18N = {
     "cmp.r1s": "300 DPI 5비율",
     "cmp.r1f": "2:3 파일만",
     "cmp.r1p": "다섯 비율 + ZIP",
-    "cmp.r2": "워터마크 미리보기",
-    "cmp.r2s": "2000 px 리스팅 이미지",
+    "cmp.r2": "리스팅 이미지",
+    "cmp.r2s": "미리보기 + 거실 액자 목업",
     "cmp.r2f": "화면에서만",
     "cmp.r2p": "파일로 저장",
     "cmp.r3": "CSV 브리지",
@@ -2472,7 +2535,7 @@ var I18N = {
     "feat.h2": "리스팅 하루를 잡아먹는 일들.",
     "feat.p": "탭 하나가 반쯤 만든 파일 폴더 하나를 대신합니다. 언어 전환과 이용권을 함께 쓰고, 약속도 같습니다. 파일은 기기 안에 그대로 있습니다.",
     "feat.f1t": "작품 하나로 다섯 인쇄 비율",
-    "feat.f1p": "2:3, 3:4, 4:5, ISO, 11:14를 300 DPI로. 자르거나 여백을 두는 방식도 고르고, 갤러리용 워터마크 미리보기까지.",
+    "feat.f1p": "2:3, 3:4, 4:5, ISO, 11:14를 300 DPI로. 자르거나 여백을 두는 방식도 고르고, 갤러리용 워터마크 미리보기와 거실 액자 목업까지.",
     "feat.f2t": "마켓 CSV를 다시 쓰기",
     "feat.f2p": "eBay와 Etsy의 내보내기 열을 Shopify 상품 CSV에 맞추고, 가격과 재고를 그대로 옮깁니다. 행 단위 미리보기로 확인하고 저장하세요.",
     "feat.f3t": "다시 오게 하는 QR",
@@ -2491,7 +2554,7 @@ var I18N = {
     "price.forever": "계속",
     "price.freeSub": "오늘 작은 리스팅 하나를 끝내는 데 필요한 전부.",
     "price.f1": "300 DPI 2:3 인쇄 파일",
-    "price.f2": "화면에서 보는 워터마크 미리보기",
+    "price.f2": "화면에서 보는 워터마크 미리보기와 액자 목업",
     "price.f3": "CSV 브리지 — 모든 행 무료",
     "price.f4": "사이즈·케어 카드 — 모든 테마 무료",
     "price.f5": "QR 카드 1장: A4 시트 또는 4×6 라벨",
@@ -2502,8 +2565,8 @@ var I18N = {
     "price.once": "한 번 결제",
     "price.proSub": "이 브라우저에서 다섯 탭을 모두 엽니다. 이용권이 유지되는 동안 계속.",
     "price.badge": "런칭 특가 $19 · 정가 $39 (곧 인상 예정)",
-    "price.p1": "다섯 인쇄 비율, ZIP 하나, 인쇄용 파일 이름까지",
-    "price.p2": "2000 px 워터마크 미리보기 파일 저장",
+    "price.p1": "다섯 인쇄 비율과 거실 액자 목업, ZIP 하나",
+    "price.p2": "2000 px 워터마크 미리보기와 액자 목업 파일 저장",
     "price.p3": "비율별 크롭 위치 조정 — 얼굴과 글자가 제자리에",
     "price.p4": "주문 CSV → A4 시트 또는 4×6 감사 카드",
     "price.p5": "한 묶음에 사진 30장, ZIP 하나",
@@ -2521,7 +2584,7 @@ var I18N = {
     "faq.q3": "QR이 실제로 스캔되나요?",
     "faq.a3": "됩니다. 외부 라이브러리 없이 이 페이지에서 만드는 표준 QR 코드입니다. 상점 주소에 할인 코드를 붙인 링크이며, 리뷰 대가로 혜택을 주는 문구는 넣지 않습니다. 여러 장을 인쇄하기 전에 화면의 카드를 휴대폰으로 직접 스캔해 보세요. 프린터 진하기와 종이에 따라 스캔 결과가 달라집니다.",
     "faq.q4": "런칭 이용권에 무엇이 들어 있나요?",
-    "faq.a4": "반복 작업이 많은 세 도구가 제한 없이 열립니다. 다섯 인쇄 비율과 6개 파일 ZIP, 주문 파일 전체로 만드는 A4 시트와 4×6 감사 카드, 한 묶음 사진 30장입니다. CSV 브리지와 사이즈·케어 카드는 이용권과 상관없이 무료입니다. 한 번 결제이고, 키는 입력한 브라우저에 저장됩니다.",
+    "faq.a4": "반복 작업이 많은 세 도구가 제한 없이 열립니다. 다섯 인쇄 비율에 워터마크 미리보기와 거실 액자 목업까지 담은 7개 파일 ZIP, 주문 파일 전체로 만드는 A4 시트와 4×6 감사 카드, 한 묶음 사진 30장입니다. CSV 브리지와 사이즈·케어 카드는 이용권과 상관없이 무료입니다. 한 번 결제이고, 키는 입력한 브라우저에 저장됩니다.",
     "faq.q5": "키는 어떻게 받고 넣나요?",
     "faq.a5": "키는 SELLER-PRO-26 같은 형태입니다. 잠긴 버튼에서 PRO 창을 열어 키를 붙여 넣고 열기 버튼을 누르면 됩니다. 이 브라우저에만 저장되니 영수증을 보관하세요. 다른 브라우저에서도 같은 키를 넣으면 됩니다.",
     "faq.q6": "나중에 가격이 어떻게 되나요?",
@@ -2568,7 +2631,7 @@ var I18N = {
     "toast.overSize": "60 MB를 넘는 파일입니다. 크기를 줄여 다시 시도하세요.",
     "toast.badImageType": "JPG, PNG, WEBP 이미지를 써 주세요.",
     "toast.encodeFail": "파일을 만들지 못했습니다. 더 작은 이미지로 시도하세요.",
-    "toast.sampleMade": "샘플 작품을 이 탭에서 만들었습니다.",
+    "toast.sampleMade": "샘플 그림을 만들었습니다. 비율과 목업으로 바로 확인해 보세요.",
     "toast.busy": "작업 중…",
     "common.close": "닫기",
     "common.image": "이미지",
@@ -3350,7 +3413,7 @@ var SK = (function(){
       inLabel:'11 × 14 in', px:[3300,4200], tag:'11x14in', free:false }
   ];
 
-  var st1 = { img:null, name:'', size:0, ratio:'2x3', mode:'fill',
+  var st1 = { img:null, name:'', size:0, ratio:'2x3', mode:'fill', frame:'wood',
               wmText:'', wmStyle:'tile', wmInk:'light', wmOp:30, busy:false, offset:{} };
   function offOf(id){
     if (!st1.offset[id]) st1.offset[id] = { x: .5, y: .5 };
@@ -3436,6 +3499,13 @@ var SK = (function(){
     }
     var zip = $('#t1DlZip');
     if (zip) zip.textContent = t('t1.dlZip') + (SK.isPro() ? '' : ' · PRO');
+    var mock = $('#t1DlMock');
+    if (mock){
+      mock.textContent = SK.isPro() ? t('t1.mockDl') : t('t1.mockDlFree');
+      mock.classList.toggle('btn-outline', true);
+    }
+    var frame = $('#t1Frame');
+    if (frame) frame.classList.toggle('is-locked', !SK.isPro());
   }
 
   function render1Stage(){
@@ -3516,6 +3586,7 @@ var SK = (function(){
     render1SourceThumb();
     paint1Thumbs();
     render1Stage();
+    render1Mock();
     update1Flags();
     sync1OffsetUI();
   }
@@ -3542,54 +3613,96 @@ var SK = (function(){
 
   /* procedural sample artwork — no network, no bundled photo */
   function make1Sample(){
+    var W = 2400, H = 3600;
     var c = document.createElement('canvas');
-    c.width = 3000; c.height = 4500;
+    c.width = W; c.height = H;
     var x = c.getContext('2d');
-    var g = x.createLinearGradient(0, 0, 3000, 4500);
-    g.addColorStop(0, '#F7F0E2');
-    g.addColorStop(.55, '#EFE4CF');
-    g.addColorStop(1, '#E4D8C0');
-    x.fillStyle = g; x.fillRect(0, 0, 3000, 4500);
-    /* layered hills */
-    function hill(y, color, amp, phase){
-      x.beginPath();
-      x.moveTo(0, y);
-      for (var i = 0; i <= 3000; i += 30){
-        var yy = y + Math.sin((i / 3000) * Math.PI * 2 * 1.2 + phase) * amp;
-        x.lineTo(i, yy);
-      }
-      x.lineTo(3000, 4500); x.lineTo(0, 4500); x.closePath();
-      x.fillStyle = color; x.fill();
-    }
-    hill(2500, 'rgba(30,75,58,.16)', 90, .4);
-    hill(2800, 'rgba(30,75,58,.26)', 70, 1.6);
-    hill(3150, 'rgba(30,75,58,.42)', 55, 2.8);
-    /* sun */
-    x.beginPath(); x.arc(2150, 1150, 320, 0, Math.PI * 2);
-    var sg = x.createRadialGradient(2150, 1150, 40, 2150, 1150, 320);
-    sg.addColorStop(0, 'rgba(126,95,42,.55)');
-    sg.addColorStop(1, 'rgba(126,95,42,.12)');
+
+    /* warm paper */
+    var bg = x.createLinearGradient(0, 0, W * .4, H);
+    bg.addColorStop(0, '#F9F3E6');
+    bg.addColorStop(.55, '#F2E8D5');
+    bg.addColorStop(1, '#E8DAC0');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+    /* arched panel */
+    var aw = 1720, ax = (W - aw) / 2, aTop = 470, aBot = H - 320;
+    x.save();
+    x.beginPath();
+    x.moveTo(ax, aBot);
+    x.lineTo(ax, aTop + aw / 2);
+    x.arc(W / 2, aTop + aw / 2, aw / 2, Math.PI, 0);
+    x.lineTo(ax + aw, aBot);
+    x.closePath();
+    var ag = x.createLinearGradient(0, aTop, 0, aBot);
+    ag.addColorStop(0, '#F5EBD8');
+    ag.addColorStop(.55, '#EFE2C8');
+    ag.addColorStop(1, '#E4D3B4');
+    x.fillStyle = ag; x.fill();
+    x.strokeStyle = 'rgba(96,86,62,.20)'; x.lineWidth = 3; x.stroke();
+    x.restore();
+
+    /* low sun */
+    x.save();
+    x.beginPath(); x.arc(W / 2, 1270, 300, 0, Math.PI * 2);
+    var sg = x.createRadialGradient(W / 2, 1240, 24, W / 2, 1270, 300);
+    sg.addColorStop(0, 'rgba(204,148,72,.60)');
+    sg.addColorStop(.62, 'rgba(198,144,70,.34)');
+    sg.addColorStop(1, 'rgba(198,144,70,.10)');
     x.fillStyle = sg; x.fill();
-    /* stems */
-    x.strokeStyle = 'rgba(30,75,58,.55)';
-    x.lineCap = 'round';
-    for (var s = 0; s < 5; s++){
-      var bx = 600 + s * 420, by = 3600, hgt = 620 + (s % 3) * 180;
-      x.lineWidth = 9;
-      x.beginPath(); x.moveTo(bx, by); x.quadraticCurveTo(bx + 40, by - hgt * .6, bx - 20, by - hgt); x.stroke();
-      x.fillStyle = 'rgba(30,75,58,' + (0.18 + s * 0.05) + ')';
-      for (var l = 0; l < 4; l++){
-        var t2 = l / 4;
-        x.beginPath();
-        x.ellipse(bx - 20 + (l % 2 ? 46 : -46) * (0.6 + t2), by - hgt * (0.45 + t2 * 0.5), 62, 24, l % 2 ? .6 : -.6, 0, Math.PI * 2);
-        x.fill();
-      }
+    x.restore();
+
+    /* pale horizon inside the arch */
+    var hz = x.createLinearGradient(0, 2100, 0, 2660);
+    hz.addColorStop(0, 'rgba(255,252,244,0)');
+    hz.addColorStop(1, 'rgba(255,252,244,.62)');
+    x.fillStyle = hz; x.fillRect(ax, 2100, aw, 560);
+
+    /* botanical stems */
+    var stems = [
+      { x0: 1215, y0: 3140, cx: 1120, cy: 2440, x1: 960,  y1: 1540, w: 9, n: 9 },
+      { x0: 1290, y0: 3140, cx: 1410, cy: 2390, x1: 1530, y1: 1700, w: 8, n: 8 },
+      { x0: 1080, y0: 3120, cx: 890,  cy: 2500, x1: 720,  y1: 1900, w: 7, n: 7 },
+      { x0: 1340, y0: 3120, cx: 1510, cy: 2560, x1: 1660, y1: 2070, w: 6, n: 6 }
+    ];
+    var leafCols = ['rgba(58,86,66,.94)', 'rgba(88,116,86,.90)', 'rgba(118,137,102,.82)', 'rgba(146,158,118,.74)'];
+    function ptOn(s, t){
+      var mt = 1 - t;
+      return { x: mt*mt*s.x0 + 2*mt*t*s.cx + t*t*s.x1,
+               y: mt*mt*s.y0 + 2*mt*t*s.cy + t*t*s.y1,
+               dx: 2*mt*(s.cx - s.x0) + 2*t*(s.x1 - s.cx),
+               dy: 2*mt*(s.cy - s.y0) + 2*t*(s.y1 - s.cy) };
     }
+    stems.forEach(function(s, si){
+      x.save();
+      x.strokeStyle = 'rgba(56,78,60,.78)';
+      x.lineWidth = s.w; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(s.x0, s.y0); x.quadraticCurveTo(s.cx, s.cy, s.x1, s.y1); x.stroke();
+      for (var i = 1; i <= s.n; i++){
+        var tt = i / (s.n + 1);
+        var p = ptOn(s, tt);
+        var ang = Math.atan2(p.dy, p.dx) + (i % 2 ? -1 : 1) * .82;
+        var len = 150 + (i % 3) * 34, wid = 44 + (i % 2) * 12;
+        x.save();
+        x.translate(p.x, p.y); x.rotate(ang);
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.quadraticCurveTo(len * .45, -wid, len, 2);
+        x.quadraticCurveTo(len * .42, wid * .92, 0, 0);
+        x.fillStyle = leafCols[(si + i) % leafCols.length];
+        x.fill();
+        x.strokeStyle = 'rgba(46,64,48,.32)'; x.lineWidth = 1.6;
+        x.beginPath(); x.moveTo(5, 0); x.quadraticCurveTo(len * .45, 0, len * .95, 1.6); x.stroke();
+        x.restore();
+      }
+      x.restore();
+    });
+
     /* paper grain */
-    x.globalAlpha = .05;
-    for (var i = 0; i < 9000; i++){
+    x.globalAlpha = .045;
+    for (var i = 0; i < 14000; i++){
       x.fillStyle = i % 2 ? '#1C1B18' : '#FFFFFF';
-      x.fillRect(Math.random() * 3000, Math.random() * 4500, 3, 3);
+      x.fillRect(Math.random() * W, Math.random() * H, 3, 3);
     }
     x.globalAlpha = 1;
     return c;
@@ -3603,6 +3716,234 @@ var SK = (function(){
     st1.size = Math.round(d.length * 0.75);
     show1Work();
     SK.toast(t('toast.sampleMade'));
+  }
+
+  /* ========================================================
+     Framed room mockup — 2000 × 2000 listing image
+     ======================================================== */
+  var FRAME_STYLES = {
+    wood:  { a:'#C1996D', b:'#8D6742', dark:'#6B4C2F', light:'#DCC098', grain:true },
+    black: { a:'#35312B', b:'#15130F', dark:'#0B0A08', light:'#4C473E', grain:false },
+    white: { a:'#FBFAF5', b:'#E7E0D2', dark:'#CFC5B1', light:'#FFFFFF', grain:false }
+  };
+
+  function coverInto(ctx, img, x0, y0, w, h){
+    var iw = img.width || 1, ih = img.height || 1;
+    var s = Math.max(w / iw, h / ih);
+    var dw = iw * s, dh = ih * s;
+    ctx.drawImage(img, x0 + (w - dw) / 2, y0 + (h - dh) / 2, dw, dh);
+  }
+
+  function draw1Mockup(canvas){
+    var S = 2000;
+    if (!canvas) canvas = document.createElement('canvas');
+    canvas.width = S; canvas.height = S;
+    var ctx = canvas.getContext('2d');
+    var F = FRAME_STYLES[st1.frame] || FRAME_STYLES.wood;
+
+    /* wall */
+    var wg = ctx.createLinearGradient(0, 0, S * .55, S);
+    wg.addColorStop(0, '#F2E9DA');
+    wg.addColorStop(.45, '#E9DCC8');
+    wg.addColorStop(1, '#DAC8AD');
+    ctx.fillStyle = wg; ctx.fillRect(0, 0, S, S);
+
+    /* warm daylight from the upper left */
+    var lt = ctx.createRadialGradient(S * .2, S * .1, S * .02, S * .28, S * .2, S * .95);
+    lt.addColorStop(0, 'rgba(255,251,238,.58)');
+    lt.addColorStop(.55, 'rgba(255,248,232,.18)');
+    lt.addColorStop(1, 'rgba(255,248,232,0)');
+    ctx.fillStyle = lt; ctx.fillRect(0, 0, S, S);
+
+    /* plaster texture */
+    ctx.globalAlpha = .05;
+    for (var i = 0; i < 7000; i++){
+      ctx.fillStyle = i % 3 ? '#6B5A42' : '#FFFFFF';
+      ctx.fillRect(Math.random() * S, Math.random() * S, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+
+    /* floor shadow at the bottom of the wall */
+    var fg = ctx.createLinearGradient(0, S * .88, 0, S);
+    fg.addColorStop(0, 'rgba(120,98,70,0)');
+    fg.addColorStop(1, 'rgba(102,82,56,.20)');
+    ctx.fillStyle = fg; ctx.fillRect(0, S * .88, S, S * .12);
+
+    /* floating wooden shelf */
+    var sy = 1690, sx0 = 96, sx1 = S - 96, sth = 28;
+    ctx.save();
+    ctx.shadowColor = 'rgba(74,56,36,.36)';
+    ctx.shadowBlur = 34; ctx.shadowOffsetY = 22;
+    ctx.fillStyle = '#96714C';
+    ctx.fillRect(sx0 + 12, sy + sth - 6, (sx1 - sx0) - 24, 20);
+    ctx.restore();
+    var shg = ctx.createLinearGradient(0, sy, 0, sy + sth);
+    shg.addColorStop(0, '#CDAC82');
+    shg.addColorStop(.45, '#BB966E');
+    shg.addColorStop(1, '#9B7650');
+    ctx.fillStyle = shg;
+    ctx.fillRect(sx0, sy, sx1 - sx0, sth);
+    ctx.fillStyle = 'rgba(255,249,235,.55)';
+    ctx.fillRect(sx0, sy, sx1 - sx0, 3);
+    ctx.save();
+    ctx.globalAlpha = .10; ctx.strokeStyle = '#4E3A22'; ctx.lineWidth = 1.6;
+    for (var gy = sy + 6; gy < sy + sth; gy += 7){
+      ctx.beginPath(); ctx.moveTo(sx0 + 6, gy); ctx.lineTo(sx1 - 6, gy + 1); ctx.stroke();
+    }
+    ctx.restore();
+
+    /* stacked books on the left */
+    function book(bx, by, bw, bh, c1, c2){
+      var g = ctx.createLinearGradient(bx, by, bx, by + bh);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g; ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = 'rgba(252,248,238,.92)';
+      ctx.fillRect(bx + 7, by + 5, bw - 20, bh - 10);
+      ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(bx + bw - 11, by + 5, 4, bh - 10);
+      ctx.fillStyle = 'rgba(255,255,255,.30)'; ctx.fillRect(bx, by, bw, 2);
+    }
+    book(216, sy - 34, 254, 34, '#B4725A', '#8C5340');
+    book(242, sy - 62, 202, 28, '#6E7F63', '#4E5E48');
+
+    /* contact shadows on the shelf */
+    ctx.save();
+    ctx.fillStyle = 'rgba(70,52,32,.20)';
+    ctx.beginPath(); ctx.ellipse(345, sy + 2, 150, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(vx + vw * .5, sy + 2, 88, 8, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    /* ceramic vase with dried stems on the right */
+    var vw = 128, vh = 252, vx = 1602, vb = sy;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(vx + vw * .5 - 26, vb - vh);
+    ctx.quadraticCurveTo(vx - 2, vb - vh * .55, vx + 9, vb - 18);
+    ctx.quadraticCurveTo(vx + vw * .5, vb + 13, vx + vw - 9, vb - 18);
+    ctx.quadraticCurveTo(vx + vw + 2, vb - vh * .55, vx + vw * .5 + 26, vb - vh);
+    ctx.closePath();
+    var vg = ctx.createLinearGradient(vx, 0, vx + vw, 0);
+    vg.addColorStop(0, '#FCF8F0');
+    vg.addColorStop(.6, '#F0E8D9');
+    vg.addColorStop(1, '#D2C6AF');
+    ctx.fillStyle = vg; ctx.fill();
+    ctx.strokeStyle = 'rgba(118,102,76,.18)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+
+    /* dried pampas stems */
+    ctx.save();
+    ctx.lineCap = 'round';
+    [[44, -340, .30], [62, -386, -.16], [80, -318, .12], [56, -300, -.34]].forEach(function(d){
+      ctx.strokeStyle = 'rgba(138,116,84,.85)';
+      ctx.lineWidth = 4;
+      var mx = vx + d[0] + d[2] * 90;
+      ctx.beginPath();
+      ctx.moveTo(vx + d[0], vb - vh + 8);
+      ctx.quadraticCurveTo(mx, vb - vh + d[1] * .55, vx + d[0] + d[2] * 150, vb - vh + d[1]);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(206,190,158,.75)';
+      ctx.beginPath();
+      ctx.ellipse(vx + d[0] + d[2] * 150, vb - vh + d[1], 17, 40, d[2], 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+
+    /* frame geometry: 780 × 1170 art, 48 mat, 42 moulding */
+    var fw = 960, fh = 1350, fx = (S - fw) / 2, fy = 92;
+    var ft = 42, mt = 48;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(64,48,28,.42)';
+    ctx.shadowBlur = 82; ctx.shadowOffsetX = 18; ctx.shadowOffsetY = 34;
+    ctx.fillStyle = F.b;
+    ctx.fillRect(fx, fy, fw, fh);
+    ctx.restore();
+
+    var fgm = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
+    fgm.addColorStop(0, F.light);
+    fgm.addColorStop(.34, F.a);
+    fgm.addColorStop(.7, F.b);
+    fgm.addColorStop(1, F.dark);
+    ctx.fillStyle = fgm; ctx.fillRect(fx, fy, fw, fh);
+
+    if (F.grain){
+      ctx.save();
+      ctx.globalAlpha = .10; ctx.strokeStyle = '#4E3A22'; ctx.lineWidth = 2;
+      for (var gy2 = fy + 9; gy2 < fy + fh; gy2 += 14){
+        ctx.beginPath();
+        ctx.moveTo(fx + 3, gy2);
+        ctx.bezierCurveTo(fx + fw * .35, gy2 + 3, fx + fw * .62, gy2 - 3, fx + fw - 3, gy2 + 1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 2;
+    ctx.strokeRect(fx + 1, fy + 1, fw - 2, fh - 2);
+
+    /* mat and art opening */
+    var ox = fx + ft, oy = fy + ft, ow = fw - ft * 2, oh = fh - ft * 2;
+    ctx.fillStyle = '#FBF7EF';
+    ctx.fillRect(ox, oy, ow, oh);
+    ctx.strokeStyle = 'rgba(120,104,78,.20)'; ctx.lineWidth = 3;
+    ctx.strokeRect(ox + 1.5, oy + 1.5, ow - 3, oh - 3);
+    var ix = ox + mt, iy = oy + mt, iw = ow - mt * 2, ih = oh - mt * 2;
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(40,30,18,.50)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 2;
+    ctx.fillStyle = '#EFE6D4';
+    ctx.fillRect(ix, iy, iw, ih);
+    ctx.restore();
+
+    if (st1.img){
+      ctx.save();
+      ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      if ('imageOrientation' in ctx) ctx.imageOrientation = 'from-image';
+      coverInto(ctx, st1.img, ix, iy, iw, ih);
+      /* glass */
+      var gl = ctx.createLinearGradient(ix, iy, ix + iw * .85, iy + ih * .6);
+      gl.addColorStop(0, 'rgba(255,255,255,.17)');
+      gl.addColorStop(.42, 'rgba(255,255,255,.04)');
+      gl.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = gl; ctx.fillRect(ix, iy, iw, ih);
+      var isg = ctx.createLinearGradient(ix, iy, ix, iy + 42);
+      isg.addColorStop(0, 'rgba(30,22,12,.26)');
+      isg.addColorStop(1, 'rgba(30,22,12,0)');
+      ctx.fillStyle = isg; ctx.fillRect(ix, iy, iw, 42);
+      ctx.restore();
+    }
+
+    /* soft vignette to sit the scene in a room */
+    var vg2 = ctx.createRadialGradient(S * .5, S * .44, S * .34, S * .5, S * .5, S * .86);
+    vg2.addColorStop(0, 'rgba(60,44,26,0)');
+    vg2.addColorStop(1, 'rgba(60,44,26,.16)');
+    ctx.fillStyle = vg2; ctx.fillRect(0, 0, S, S);
+    return canvas;
+  }
+
+  function render1Mock(){
+    var c = $('#t1Mock');
+    if (!c || !st1.img) return;
+    draw1Mockup(c);
+    var badge = $('#t1MockBadge');
+    if (badge) badge.textContent = t('t1.mockBadge');
+  }
+
+  function download1Mock(){
+    if (!st1.img) return;
+    if (!SK.isPro()){ SK.openModal(); return; }
+    var btn = $('#t1DlMock');
+    btn.disabled = true;
+    var canvas = draw1Mockup(null);
+    var slug = SK.slugify(st1.name, 'artwork');
+    SK.canvasToBlob(canvas, 'image/jpeg', .92).then(function(blob){
+      var name = slug + '_framed_mockup_2000x2000.jpg';
+      SK.saveBlob(blob, name);
+      SK.toast(t('toast.saved', { f: name }));
+    }).catch(function(e){
+      console.error(e);
+      SK.toast(t('toast.encodeFail'), true);
+    }).then(function(){ btn.disabled = false; update1Flags(); });
   }
 
   /* listing preview (watermarked) */
@@ -3742,6 +4083,12 @@ var SK = (function(){
     .then(function(buf){ return SK.jpegDpi(buf, 300).buffer; })
     .then(function(buf){
       files.push({ name: slug + '_preview_2000x2000_300dpi.jpg', bytes: new Uint8Array(buf) });
+      btn.textContent = t('t1.packing', { i: 7 });
+      var mock = draw1Mockup(null);
+      return SK.canvasToBlob(mock, 'image/jpeg', .92);
+    }).then(function(blob){ return blob.arrayBuffer(); })
+    .then(function(buf){
+      files.push({ name: slug + '_framed_mockup_2000x2000.jpg', bytes: new Uint8Array(buf) });
       var zip = SK.makeZip(files);
       var name = slug + '_printpack_300dpi.zip';
       SK.saveBlob(zip, name);
@@ -3781,6 +4128,14 @@ var SK = (function(){
     });
     $('#t1DlOne').addEventListener('click', download1One);
     $('#t1DlZip').addEventListener('click', download1Zip);
+    $('#t1DlMock').addEventListener('click', download1Mock);
+    $$('#t1Frame button').forEach(function(b){
+      b.addEventListener('click', function(){
+        st1.frame = b.getAttribute('data-v');
+        $$('#t1Frame button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        render1Mock();
+      });
+    });
     $$('#t1Mode button').forEach(function(b){
       b.addEventListener('click', function(){ set1Mode(b.getAttribute('data-v')); });
     });
@@ -3834,6 +4189,7 @@ var SK = (function(){
   SK.registerT1Lang = function(){
     build1RatioList();
     if (st1.img) render1Stage();
+    if (st1.img) render1Mock();
   };
   SK.registerT1Pro = function(){ update1Flags(); };
   SK.build1RatioList = build1RatioList;
