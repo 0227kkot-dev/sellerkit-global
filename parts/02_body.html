@@ -1,0 +1,970 @@
+<a class="skip" href="#app" data-i18n="skip">Skip to the toolkit</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.4-3.1 7.9-7.5 9-4.4-1.1-7.5-4.6-7.5-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="9" width="17" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6.5" y="14" width="11" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9.5h18M9.5 9.5v10M15 9.5v10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14.5" y="3.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="14.5" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 14.5h2.5v2.5h-2.5zM19 14.5h1.5M14.5 19.5v1M18 18h2.5v2.5H18z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3.5 15.5 15.5 3.5l5 5-12 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m7 12 2 2M10 9l1.6 1.6M13 6l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="9.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M21 15.5 16 11l-8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9S14.5 18.6 12 21c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7.5L20 12.5 12.5 20 4 11.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8.4" cy="8.4" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.8l6-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14.5 4.5 19.5 9.5 11 18H6v-5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 5.5 18.5 10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c1.8 0 2.5-1 2.5-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="SellerKit Global, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1E4B3A"/>
+        <rect x="7" y="7" width="7.4" height="7.4" rx="1.4" fill="#fff"/>
+        <rect x="17.6" y="7" width="7.4" height="7.4" rx="1.4" fill="#fff" opacity=".45"/>
+        <rect x="7" y="17.6" width="7.4" height="7.4" rx="1.4" fill="#fff" opacity=".45"/>
+        <rect x="17.6" y="17.6" width="7.4" height="7.4" rx="1.4" fill="#fff"/>
+      </svg>
+      <span><b>SellerKit</b> <span class="brand-sub" data-i18n="brand.global">Global</span></span>
+    </a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="#app" data-i18n="nav.tools">The five tools</a>
+      <a href="#compare" data-i18n="nav.compare">What's included</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <div class="head-actions">
+      <div class="lang-toggle" role="group" aria-label="Language" id="langToggle">
+        <button type="button" data-lang="en" aria-pressed="true"><svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><g fill="#B22234"><rect y="0" width="20" height="2"/><rect y="4" width="20" height="2"/><rect y="8" width="20" height="2"/><rect y="12" width="20" height="2"/></g><rect width="9" height="8" fill="#3C3B6E"/><g fill="#fff"><rect x="1.4" y="1.2" width="1.2" height="1.2"/><rect x="3.8" y="1.2" width="1.2" height="1.2"/><rect x="6.2" y="1.2" width="1.2" height="1.2"/><rect x="2.6" y="3.2" width="1.2" height="1.2"/><rect x="5" y="3.2" width="1.2" height="1.2"/><rect x="1.4" y="5.2" width="1.2" height="1.2"/><rect x="3.8" y="5.2" width="1.2" height="1.2"/><rect x="6.2" y="5.2" width="1.2" height="1.2"/></g></svg> EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false"><svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><path d="M10 3.1a3.9 3.9 0 0 1 0 7.8 3.9 3.9 0 0 1 0-7.8z" fill="#CD2E3A"/><path d="M10 10.9a3.9 3.9 0 0 1 0-7.8 3.9 3.9 0 0 1 0 7.8z" fill="#0047A0"/><circle cx="10" cy="7" r="3.9" fill="none" stroke="#fff" stroke-width=".5"/><g fill="#1C1B18"><rect x="2.4" y="2.3" width="3" height=".9" transform="rotate(-33 3.9 2.75)"/><rect x="2.4" y="4.1" width="3" height=".9" transform="rotate(-33 3.9 4.55)"/><rect x="14.6" y="9" width="3" height=".9" transform="rotate(-33 16.1 9.45)"/><rect x="14.6" y="10.8" width="3" height=".9" transform="rotate(-33 16.1 11.25)"/><rect x="14.6" y="2.3" width="3" height=".9" transform="rotate(33 16.1 2.75)"/><rect x="14.6" y="4.1" width="3" height=".9" transform="rotate(33 16.1 4.55)"/><rect x="2.4" y="9" width="3" height=".9" transform="rotate(33 3.9 9.45)"/><rect x="2.4" y="10.8" width="3" height=".9" transform="rotate(33 3.9 11.25)"/></g></svg> KO</button>
+      </div>
+      <span class="plan-pill"><span class="dot"></span><span id="headPlan" data-i18n="head.planFree">Free plan</span></span>
+      <button class="btn btn-dark btn-sm" id="headPro"><span class="hide-sm" data-i18n="head.getPro">Get PRO ($19)</span><span class="only-sm" data-i18n="head.getProShort">Buy PRO</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="hero.eyebrow">For Etsy, Shopify and eBay sellers, and Korean sellers shipping worldwide</span>
+        <h1 data-i18n-html="hero.h1">Your listing day,<br><em>in one page.</em></h1>
+        <p class="lede" data-i18n="hero.lede">Print packs, marketplace CSV conversion, shop QR cards, size-and-care sheets and batch photo sorting: five tools that run entirely in your browser. No sign-up, no upload, no monthly plan.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#app" data-i18n="hero.cta1">Open the toolkit</a>
+          <a class="btn btn-outline" href="#pricing" data-i18n="hero.cta2">See the launch price</a>
+        </div>
+        <p class="local-strip"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="hero.local">100% browser-local: your original art and customer CSVs never leave your device</span></p>
+        <ul class="hero-facts">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.f1">No sign-up</span></li>
+          <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="hero.f2">Files never leave your device</span></li>
+          <li><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="hero.f3">Works offline once loaded</span></li>
+        </ul>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>SellerKit Global · 5 tabs</span></div>
+        <div class="mock-body">
+          <div class="mock-col">
+            <div class="mock-pane">
+              <div class="mock-lab"><span data-i18n="mock.print">Print pack</span><b data-i18n="mock.ratios">5 ratios</b></div>
+              <div class="mock-sheets"><div class="mock-sheet"></div><div class="mock-sheet"></div><div class="mock-sheet"></div></div>
+            </div>
+            <div class="mock-pane">
+              <div class="mock-lab"><span data-i18n="mock.size">Size &amp; care</span><b>in ↔ cm</b></div>
+              <div class="mock-rows">
+                <div class="mock-row"><span data-i18n="mock.chest">Chest</span><b>20 in</b><b>50.8 cm</b></div>
+                <div class="mock-row"><span data-i18n="mock.length">Length</span><b>27 in</b><b>68.6 cm</b></div>
+              </div>
+              <div class="mock-tags"><i>30°</i><i>✕</i><i>◻</i><i>♨</i></div>
+            </div>
+          </div>
+          <div class="mock-col sec">
+            <div class="mock-pane">
+              <div class="mock-lab"><span data-i18n="mock.csv">CSV bridge</span><b>Shopify</b></div>
+              <div class="mock-rows">
+                <div class="mock-row"><span>Linen tote bag</span><i></i><b>$24</b></div>
+                <div class="mock-row"><span>Ceramic mug 11oz</span><i></i><b>$18</b></div>
+                <div class="mock-row"><span>A4 poster set</span><i></i><b>$32</b></div>
+              </div>
+            </div>
+            <div class="mock-pane">
+              <div class="mock-qr">
+                <canvas class="mock-qr-box" id="mockQr" width="140" height="140" aria-hidden="true"></canvas>
+                <p><b data-i18n="mock.qrT">Thank-you card</b><span data-i18n="mock.qrS">Shop QR + 10% code</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-foot"><span class="on">Print</span><span>CSV</span><span>QR</span><span>Size</span><span>Photos</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ QUICK ENTRY ============ -->
+  <section class="quick-band">
+    <div class="wrap">
+      <p class="quick-eyebrow" data-i18n="quick.eyebrow">Start where your shop lives</p>
+      <div class="quick-grid">
+        <button type="button" class="quick" data-go="print">
+          <span class="q-ic"><svg aria-hidden="true"><use href="#i-print"/></svg></span>
+          <span class="q-t"><b data-i18n="quick.digital">Digital art seller</b><i data-i18n="quick.digitalSub">Print pack · five ratios</i></span>
+          <span class="q-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="quick" data-go="qr">
+          <span class="q-ic"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+          <span class="q-t"><b data-i18n="quick.handmade">Handmade seller</b><i data-i18n="quick.handmadeSub">QR slip &amp; size card</i></span>
+          <span class="q-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="quick" data-go="csv">
+          <span class="q-ic"><svg aria-hidden="true"><use href="#i-table"/></svg></span>
+          <span class="q-t"><b data-i18n="quick.multi">Multi-channel</b><i data-i18n="quick.multiSub">eBay · Etsy → Shopify</i></span>
+          <span class="q-go" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="quick" data-go="photo">
+          <span class="q-ic"><svg aria-hidden="true"><use href="#i-photo"/></svg></span>
+          <span class="q-t"><b data-i18n="quick.vintage">Vintage &amp; reseller</b><i data-i18n="quick.vintageSub">Batch photo sorting</i></span>
+          <span class="q-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLKIT ============ -->
+  <section class="app-band" id="app">
+    <div class="wrap">
+      <div class="app-card">
+        <div class="app-head">
+          <div class="t">
+            <strong data-i18n="app.title">The toolkit</strong>
+            <span data-i18n="app.sub">Five tabs. Every file is built inside this browser tab.</span>
+          </div>
+          <span class="plan-pill"><span class="dot"></span><span id="appPlan" data-i18n="head.planFree">Free plan</span></span>
+        </div>
+
+
+        <div class="brand-bar" id="brandBar">
+          <div class="bb-lead">
+            <span class="bb-ic"><svg aria-hidden="true"><use href="#i-star"/></svg></span>
+            <div>
+              <b data-i18n="brand.title">Brand preset</b>
+              <p data-i18n="brand.sub">Type it once. The watermark, the QR card and the size card all use it.</p>
+            </div>
+          </div>
+          <div class="bb-fields">
+            <label class="bb-field">
+              <span data-i18n="brand.shop">Shop name</span>
+              <input class="inp inp-sm" id="brandShop" maxlength="34" autocomplete="off" placeholder="Your Shop Name" data-i18n-ph="brand.shopPh">
+            </label>
+            <label class="bb-field bb-wide">
+              <span data-i18n="brand.url">Shop URL</span>
+              <input class="inp inp-sm" id="brandUrl" type="url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/your-shop/reviews" data-i18n-ph="brand.urlPh">
+            </label>
+            <div class="bb-field">
+              <span data-i18n="brand.accent">Accent</span>
+              <div class="swatch-row" id="brandAccent" role="group" aria-label="Brand accent">
+                <button type="button" data-c="#1E4B3A" aria-pressed="true" style="--sw:#1E4B3A"><i></i></button>
+                <button type="button" data-c="#1C1B18" aria-pressed="false" style="--sw:#1C1B18"><i></i></button>
+                <button type="button" data-c="#B45B3B" aria-pressed="false" style="--sw:#B45B3B"><i></i></button>
+                <button type="button" data-c="#7E5F2A" aria-pressed="false" style="--sw:#7E5F2A"><i></i></button>
+                <button type="button" data-c="#3E5A6B" aria-pressed="false" style="--sw:#3E5A6B"><i></i></button>
+              </div>
+            </div>
+            <button class="btn btn-dark btn-sm" id="brandSave" data-i18n="brand.save">Save to this browser</button>
+          </div>
+          <p class="bb-status" id="brandStatus" role="status"></p>
+        </div>
+
+        <div class="tabbar" role="tablist" aria-label="Tools">
+          <button class="tab" id="tab-print" role="tab" aria-selected="true" aria-controls="panel-print" data-tab="print">
+            <span class="ti"><svg aria-hidden="true"><use href="#i-print"/></svg></span>
+            <span class="tl"><b data-i18n="tab.print">Print pack</b><i data-i18n="tab.printSub">5 ratios + ZIP</i></span>
+          </button>
+          <button class="tab" id="tab-csv" role="tab" aria-selected="false" aria-controls="panel-csv" data-tab="csv" tabindex="-1">
+            <span class="ti"><svg aria-hidden="true"><use href="#i-table"/></svg></span>
+            <span class="tl"><b data-i18n="tab.csv">CSV Bridge</b><i data-i18n="tab.csvSub">eBay · Etsy → Shopify</i></span>
+          </button>
+          <button class="tab" id="tab-qr" role="tab" aria-selected="false" aria-controls="panel-qr" data-tab="qr" tabindex="-1">
+            <span class="ti"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+            <span class="tl"><b data-i18n="tab.qr">QR thank-you</b><i data-i18n="tab.qrSub">Review cards</i></span>
+          </button>
+          <button class="tab" id="tab-size" role="tab" aria-selected="false" aria-controls="panel-size" data-tab="size" tabindex="-1">
+            <span class="ti"><svg aria-hidden="true"><use href="#i-ruler"/></svg></span>
+            <span class="tl"><b data-i18n="tab.size">Size &amp; care</b><i data-i18n="tab.sizeSub">in ↔ cm card</i></span>
+          </button>
+          <button class="tab" id="tab-photo" role="tab" aria-selected="false" aria-controls="panel-photo" data-tab="photo" tabindex="-1">
+            <span class="ti"><svg aria-hidden="true"><use href="#i-photo"/></svg></span>
+            <span class="tl"><b data-i18n="tab.photo">Photo sorter</b><i data-i18n="tab.photoSub">Batch rename + ZIP</i></span>
+          </button>
+        </div>
+
+        <!-- ================= TAB 1: PRINT PACK ================= -->
+        <section class="panel" id="panel-print" role="tabpanel" aria-labelledby="tab-print" data-panel="print">
+          <div class="tool-head">
+            <div class="th-copy">
+              <h3><span data-i18n="t1.title">Print pack &amp; watermark</span></h3>
+              <p data-i18n="t1.sub">One artwork in, five print ratios at 300 DPI plus a watermarked listing preview and a framed room mockup, all in a single ZIP. Nothing is uploaded.</p>
+            </div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t1.freeChip">2:3 free</span><span class="chip" data-i18n="t1.proChip">PRO: all five</span></div>
+          </div>
+
+          <div class="dz" id="t1Drop">
+            <div class="dz-icon"><svg aria-hidden="true"><use href="#i-upload"/></svg></div>
+            <b data-i18n="t1.dropTitle">Drop your artwork here</b>
+            <p data-i18n="t1.dropSub">JPG, PNG or WEBP · up to 60 MB · 600 px or larger</p>
+            <div class="row-act">
+              <button class="btn btn-primary btn-sm" id="t1Choose" data-i18n="t1.choose">Choose an image</button>
+              <button class="btn btn-outline btn-sm" id="t1Sample" data-i18n="t1.sample">Try sample artwork</button>
+            </div>
+            <p class="dz-privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="t1.privacy">Decoded in this tab, never uploaded</span></p>
+            <input type="file" id="t1File" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <div id="t1Work" hidden>
+            <div class="stage-bar" style="margin-bottom:12px">
+              <div class="file-chip" style="display:flex;align-items:center;gap:9px;min-width:0">
+                <canvas id="t1Thumb" width="60" height="72" style="width:34px;height:41px;border-radius:4px;border:1px solid var(--line);object-fit:cover;flex:none"></canvas>
+                <div style="min-width:0">
+                  <p class="src-name" id="t1Name" style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px"></p>
+                  <p class="src-meta" id="t1Meta" style="font-size:11px;color:var(--faint)"></p>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-xs" id="t1Replace" style="margin-left:auto" data-i18n="t1.replace">Replace</button>
+            </div>
+
+            <div class="tool-grid">
+              <aside class="rail">
+                <div class="rail-card">
+                  <h4 data-i18n="t1.ratios">Print ratios</h4>
+                  <div class="ratio-list" id="t1Ratios" role="group" aria-label="Print ratios"></div>
+                  <p class="rail-note" data-i18n="t1.railNote">Every ratio previews free. The 2:3 file downloads free; the other four unlock with PRO.</p>
+                </div>
+                <div class="rail-card">
+                  <h4 data-i18n="t1.offsetTitle">Crop position</h4>
+                  <div class="field">
+                    <span class="flab" data-i18n="t1.offsetH">Horizontal</span>
+                    <div class="range-row"><input type="range" id="t1OffX" min="0" max="100" step="1" value="50" aria-label="Horizontal crop offset"><output id="t1OffXOut">50%</output></div>
+                  </div>
+                  <div class="field">
+                    <span class="flab" data-i18n="t1.offsetV">Vertical</span>
+                    <div class="range-row"><input type="range" id="t1OffY" min="0" max="100" step="1" value="50" aria-label="Vertical crop offset"><output id="t1OffYOut">50%</output></div>
+                  </div>
+                  <button class="btn btn-outline btn-xs" id="t1OffReset" data-i18n="t1.offsetReset">Reset to centre</button>
+                  <p class="rail-note" data-i18n="t1.offsetNote">Fill mode only. 0% is left or top, 50% is centre, 100% is right or bottom.</p>
+                </div>
+                <div class="rail-card">
+                  <h4 data-i18n="t1.wmTitle">Listing watermark</h4>
+                  <div class="field">
+                    <label for="t1WmText" data-i18n="t1.wmText">Shop name</label>
+                    <input class="inp inp-sm" type="text" id="t1WmText" maxlength="34" autocomplete="off" spellcheck="false" value="Your Shop Name">
+                  </div>
+                  <div class="field">
+                    <span class="flab" data-i18n="t1.wmStyle">Style</span>
+                    <div class="seg seg-wide" id="t1WmStyle" role="group" aria-label="Watermark style">
+                      <button type="button" data-v="tile" aria-pressed="true" data-i18n="t1.tile">Diagonal</button>
+                      <button type="button" data-v="badge" aria-pressed="false" data-i18n="t1.badge">Badge</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="flab" data-i18n="t1.wmInk">Ink</span>
+                    <div class="seg seg-wide" id="t1WmInk" role="group" aria-label="Watermark ink">
+                      <button type="button" data-v="light" aria-pressed="true" data-i18n="t1.light">Light</button>
+                      <button type="button" data-v="dark" aria-pressed="false" data-i18n="t1.dark">Dark</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="flab" data-i18n="t1.wmOpacity">Opacity</span>
+                    <div class="range-row"><input type="range" id="t1WmOp" min="8" max="55" step="1" value="30" aria-label="Watermark opacity"><output id="t1WmOpOut">30%</output></div>
+                  </div>
+                  <p class="rail-note" data-i18n="t1.wmNote">The watermark only ever lands on the preview file, never on the five print files.</p>
+                </div>
+              </aside>
+
+              <div class="main-col">
+                <div class="stage-bar">
+                  <div>
+                    <div class="stage-title" id="t1StageTitle">2:3 ratio</div>
+                    <div class="stage-dims" id="t1StageDims"></div>
+                  </div>
+                  <div class="seg" id="t1Mode" role="group" aria-label="Crop mode">
+                    <button type="button" data-v="fill" aria-pressed="true" data-i18n="t1.fill">Fill</button>
+                    <button type="button" data-v="fit" aria-pressed="false" data-i18n="t1.fit">Fit</button>
+                  </div>
+                </div>
+                <div class="stage"><canvas id="t1Canvas" width="10" height="10"></canvas><span class="stage-badge" id="t1Badge"></span></div>
+                <p class="note-line" id="t1Note"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="t1.noteFill">Fill trims the edges so the art covers the whole sheet. Fit keeps every pixel and pads with white.</span></p>
+                <div class="action-row">
+                  <button class="btn btn-primary" id="t1DlOne">Download 2:3 · JPG</button>
+                  <button class="btn btn-outline" id="t1DlZip">All 7 files · ZIP</button>
+                </div>
+                <p class="note-line"><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n-html="t1.fileNote">Files are named after your upload, for example <b>my-art-2x3.jpg</b>, and packed without compression.</span></p>
+
+                <div class="rail-card mockup-card" id="t1MockCard">
+                  <div class="mockup-head">
+                    <div>
+                      <h4 data-i18n="t1.mockTitle">Framed room mockup</h4>
+                      <p class="rail-note" data-i18n="t1.mockNote">Your art in a warm living-room frame on a real shelf, as one 2000 × 2000 px listing image. The preview is free.</p>
+                    </div>
+                    <div class="seg" id="t1Frame" role="group" aria-label="Frame colour">
+                      <button type="button" data-v="wood" aria-pressed="true" data-i18n="t1.frameWood">Wood</button>
+                      <button type="button" data-v="black" aria-pressed="false" data-i18n="t1.frameBlack">Black</button>
+                      <button type="button" data-v="white" aria-pressed="false" data-i18n="t1.frameWhite">White</button>
+                    </div>
+                  </div>
+                  <div class="mockup-body">
+                    <div class="mockup-stage"><canvas id="t1Mock" width="10" height="10" aria-label="Framed room mockup preview"></canvas><span class="stage-badge" id="t1MockBadge">2000 × 2000 px</span></div>
+                    <div class="mockup-side">
+                      <button class="btn btn-outline btn-sm" id="t1DlMock">Download mockup · JPG</button>
+                      <p class="rail-note" data-i18n="t1.mockZip">PRO also packs it into the ZIP as the seventh file.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 2: CSV BRIDGE ================= -->
+        <section class="panel" id="panel-csv" role="tabpanel" aria-labelledby="tab-csv" data-panel="csv" hidden>
+          <div class="tool-head">
+            <div class="th-copy">
+              <h3><span data-i18n="t2.title">CSV Bridge</span></h3>
+              <p data-i18n="t2.sub">Turn an eBay or Etsy export into Shopify's product CSV. Columns are matched by name, prices and stock carry over, and nothing is guessed silently, so check the preview before you download.</p>
+            </div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t2.freeBadge">100% free · unlimited</span></div>
+          </div>
+
+          <div class="tool-grid">
+            <aside class="rail">
+              <div class="rail-card">
+                <h4 data-i18n="t2.src">Source file</h4>
+                <div class="dz" id="t2Drop" style="padding:18px 12px">
+                  <div class="dz-icon" style="width:36px;height:36px;border-radius:9px"><svg aria-hidden="true"><use href="#i-table"/></svg></div>
+                  <b style="font-size:12.5px" data-i18n="t2.dropTitle">Drop a .csv file</b>
+                  <p style="font-size:11px" data-i18n="t2.dropSub">eBay or Etsy export · UTF-8</p>
+                  <div class="row-act"><button class="btn btn-outline btn-xs" id="t2Pick" data-i18n="t2.choose">Choose file</button></div>
+                  <input type="file" id="t2File" accept=".csv,text/csv" hidden>
+                </div>
+                <div class="field-row" style="gap:6px">
+                  <button class="btn btn-ghost btn-xs" id="t2SampleEbay" style="border:1px solid var(--line)" data-i18n="t2.sampleEbay">eBay sample</button>
+                  <button class="btn btn-ghost btn-xs" id="t2SampleEtsy" style="border:1px solid var(--line)" data-i18n="t2.sampleEtsy">Etsy sample</button>
+                </div>
+                <p class="rail-note" id="t2Detect" data-i18n="t2.noFile">No file loaded yet.</p>
+              </div>
+
+              <div class="rail-card">
+                <h4 data-i18n="t2.opts">Conversion options</h4>
+                <label class="check"><input type="checkbox" id="t2Strip" checked><span data-i18n="t2.strip">Strip HTML from descriptions</span></label>
+                <div class="field">
+                  <label for="t2Adj" data-i18n="t2.adj">Price adjustment (%)</label>
+                  <input class="inp inp-sm" type="number" id="t2Adj" value="0" step="1" min="-90" max="300">
+                  <span class="fine" data-i18n="t2.adjHint">0 keeps prices. -10 takes 10% off, 15 adds 15%.</span>
+                </div>
+                <div class="field">
+                  <label for="t2Vendor" data-i18n="t2.vendor">Vendor</label>
+                  <input class="inp inp-sm" type="text" id="t2Vendor" maxlength="40" autocomplete="off" value="Your Shop">
+                </div>
+                <div class="field">
+                  <label for="t2Tags" data-i18n="t2.tags">Extra tags</label>
+                  <input class="inp inp-sm" type="text" id="t2Tags" maxlength="120" autocomplete="off" placeholder="etsy-import, digital">
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="t2Dl" disabled>Download Shopify CSV</button>
+              <p class="fine" id="t2LimitNote" data-i18n="t2.limitNote">Every product and every variant in the file. No row cap, free.</p>
+              <p class="fine" data-i18n="t2.draftNote">Imported rows arrive with Status = draft, so nothing is published before you check it.</p>
+            </aside>
+
+            <div class="main-col">
+              <div class="csv-stats">
+                <div class="stat"><b id="t2StatProducts">0</b><span data-i18n="t2.stProducts">Products</span></div>
+                <div class="stat"><b id="t2StatVariants">0</b><span data-i18n="t2.stVariants">Variants</span></div>
+                <div class="stat"><b id="t2StatSkipped">0</b><span data-i18n="t2.stSkipped">Skipped</span></div>
+                <div class="stat good"><b id="t2StatCols">0</b><span data-i18n="t2.stMapped">Columns mapped</span></div>
+              </div>
+
+              <div class="preview-tabs" role="tablist" aria-label="Preview">
+                <button role="tab" aria-selected="true" data-pv="shopify" data-i18n="t2.pvShopify">Shopify rows</button>
+                <button role="tab" aria-selected="false" data-pv="source" data-i18n="t2.pvSource">Source rows</button>
+                <button role="tab" aria-selected="false" data-pv="raw" data-i18n="t2.pvRaw">CSV text</button>
+              </div>
+
+              <div class="pv-pane" data-pvpane="shopify">
+                <div class="table-wrap"><table class="grid" id="t2Table">
+                  <thead><tr>
+                    <th data-i18n="t2.thHandle">Handle</th>
+                    <th data-i18n="t2.thTitle">Title</th>
+                    <th data-i18n="t2.thSku">Variant SKU</th>
+                    <th data-i18n="t2.thPrice">Price</th>
+                    <th data-i18n="t2.thQty">Qty</th>
+                    <th data-i18n="t2.thOption">Option</th>
+                  </tr></thead>
+                  <tbody id="t2Rows"></tbody>
+                </table></div>
+                <p class="fine" id="t2TableNote" style="margin-top:7px"></p>
+                <div class="map-chips" id="t2Map"></div>
+              </div>
+              <div class="pv-pane" data-pvpane="source" hidden>
+                <div class="table-wrap"><table class="grid" id="t2SrcTable">
+                  <thead><tr><th>#</th><th data-i18n="t2.thTitle">Title</th><th data-i18n="t2.thPrice">Price</th><th data-i18n="t2.thQty">Qty</th><th data-i18n="t2.thSku">Variant SKU</th></tr></thead>
+                  <tbody id="t2SrcRows"></tbody>
+                </table></div>
+              </div>
+              <div class="pv-pane" data-pvpane="raw" hidden>
+                <pre class="pre" id="t2Raw"></pre>
+              </div>
+
+              <div class="empty-state" id="t2Empty">
+                <svg aria-hidden="true"><use href="#i-table"/></svg>
+                <p data-i18n="t2.empty">Load an eBay or Etsy export, or press a sample button, to see the conversion.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="promo">
+            <span class="promo-ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <div class="promo-txt">
+              <b data-i18n="promo.title">This tool is free for good. The repeat work sits in three PRO tools.</b>
+              <p data-i18n="promo.body">Five print ratios in one ZIP, a 4×6 QR label for every order, and 30-photo batches are part of the launch pass. CSV Bridge and this size card stay free, pass or not.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-pro-open data-i18n="promo.cta">See what PRO adds</button>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3: QR ================= -->
+        <section class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" data-panel="qr" hidden>
+          <div class="tool-head">
+            <div class="th-copy">
+              <h3><span data-i18n="t3.title">Shop QR &amp; thank-you card</span></h3>
+              <p data-i18n="t3.sub">A packing slip and a thank-you card in one sheet: shop details, a next-order discount, a scannable shop QR, and the buyer's personalization request in bold. There is no review-for-reward wording; the discount is simply a thank-you. The QR is generated in this page by our own encoder.</p>
+            </div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t3.freeChip">1 card free</span><span class="chip" data-i18n="t3.proChip">PRO: whole order CSV</span></div>
+          </div>
+
+          <div class="tool-grid">
+            <aside class="rail">
+              <div class="rail-card">
+                <h4 data-i18n="t3.shop">Shop details</h4>
+                <div class="field"><label for="t3Shop" data-i18n="t3.shopName">Shop name</label><input class="inp inp-sm" type="text" id="t3Shop" maxlength="40" autocomplete="off" value="Your Shop Name"></div>
+                <div class="field"><label for="t3Msg" data-i18n="t3.msg">Thank-you message</label><textarea class="inp inp-sm" id="t3Msg" rows="3" maxlength="220" data-i18n-ph="t3.msgPh">Thank you for your order. Every piece is packed by hand, so if anything is not right, message me and I will fix it.</textarea></div>
+                <div class="field"><label for="t3Code" data-i18n="t3.code">Discount code</label><input class="inp inp-sm" type="text" id="t3Code" maxlength="24" autocomplete="off" placeholder="THANKYOU15" style="text-transform:uppercase"></div>
+                <div class="field"><label for="t3Url" data-i18n="t3.url">Shop URL</label><input class="inp inp-sm" type="url" id="t3Url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/your-shop/reviews"></div>
+              </div>
+
+              <div class="rail-card">
+                <h4 data-i18n="t3.order">Order</h4>
+                <div class="seg seg-wide" id="t3Source" role="group" aria-label="Order source">
+                  <button type="button" data-v="single" aria-pressed="true" data-i18n="t3.single">Single order</button>
+                  <button type="button" data-v="csv" aria-pressed="false" data-i18n="t3.csv">Order CSV</button>
+                </div>
+                <div id="t3Single">
+                  <div class="field" style="margin-top:8px"><label for="t3Customer" data-i18n="t3.customer">Customer</label><input class="inp inp-sm" type="text" id="t3Customer" maxlength="40" autocomplete="off" placeholder="Sarah M."></div>
+                  <div class="field"><label for="t3Item" data-i18n="t3.item">Item</label><input class="inp inp-sm" type="text" id="t3Item" maxlength="80" autocomplete="off" placeholder="Custom name print, A4"></div>
+                  <div class="field"><label for="t3Memo" data-i18n="t3.memo">Personalization note</label><textarea class="inp inp-sm" id="t3Memo" rows="2" maxlength="180" data-i18n-ph="t3.memoPh">Name: Emma · Font: serif · Colour: sage"></textarea></div>
+                  <div class="field"><label for="t3OrderId" data-i18n="t3.orderId">Order number</label><input class="inp inp-sm" type="text" id="t3OrderId" maxlength="24" autocomplete="off" placeholder="ETSY-1042"></div>
+                </div>
+                <div id="t3CsvBox" hidden>
+                  <div class="dz" id="t3Drop" style="padding:16px 10px;margin-top:8px">
+                    <b style="font-size:12px" data-i18n="t3.csvDrop">Drop order CSV</b>
+                    <p style="font-size:10.5px" data-i18n="t3.csvHint">Name, Item, Note, Order columns</p>
+                    <div class="row-act"><button class="btn btn-outline btn-xs" id="t3Pick" data-i18n="t2.choose">Choose file</button></div>
+                    <input type="file" id="t3File" accept=".csv,text/csv" hidden>
+                  </div>
+                  <p class="rail-note" id="t3CsvState" data-i18n="t3.csvNone">No order file loaded.</p>
+                  <div class="order-list" id="t3Orders"></div>
+                </div>
+              </div>
+            </aside>
+
+            <div class="main-col">
+              <div class="stage-bar">
+                <div>
+                  <div class="stage-title" data-i18n="t3.preview">Card preview</div>
+                  <div class="stage-dims" id="t3Dims">A6 · 1240 × 1754 px</div>
+                </div>
+                <span class="seg" id="t3Format" role="group" aria-label="Output format">
+                  <button type="button" data-v="a4" aria-pressed="true" data-i18n="t3.fmtA4">A4 sheet</button>
+                  <button type="button" data-v="label" aria-pressed="false" data-i18n="t3.fmtLabel">4×6 label</button>
+                </span>
+              </div>
+              <div class="qr-wrap"><div class="qr-frame"><canvas id="t3Preview" width="620" height="877"></canvas></div></div>
+              <canvas id="cardCanvas" width="1240" height="1754"></canvas>
+              <p class="note-line"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="t3.qrNote">Scan the QR with your own phone before you print a batch. Printed density and paper both change how a scanner reads it.</span></p>
+              <div class="action-row">
+                <button class="btn btn-primary" id="t3DlOne" data-i18n="t3.dlOne">Download card · PNG</button>
+                <button class="btn btn-outline" id="t3DlSheet" data-i18n="t3.dlSheet">Order CSV → A4 sheets</button>
+              </div>
+              <p class="fine" id="t3BatchNote"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 4: SIZE & CARE ================= -->
+        <section class="panel" id="panel-size" role="tabpanel" aria-labelledby="tab-size" data-panel="size" hidden>
+          <div class="tool-head">
+            <div class="th-copy">
+              <h3><span data-i18n="t4.title">Size &amp; care card</span></h3>
+              <p data-i18n="t4.sub">Type inches and the centimetres follow, or the other way around. Add care symbols, your shop name and a theme, then export a 1080 × 1080 card for the listing gallery.</p>
+            </div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t4.freeBadge">100% free · every theme</span></div>
+          </div>
+
+          <div class="tool-grid">
+            <aside class="rail">
+              <div class="rail-card">
+                <h4 data-i18n="t4.preset">Preset</h4>
+                <div class="seg seg-wide" id="t4Preset" role="group" aria-label="Preset">
+                  <button type="button" data-v="apparel" aria-pressed="true" data-i18n="t4.apparel">Apparel</button>
+                  <button type="button" data-v="ring" aria-pressed="false" data-i18n="t4.ring">Ring</button>
+                </div>
+                <div class="seg seg-wide" id="t4Preset2" role="group" aria-label="Preset">
+                  <button type="button" data-v="poster" aria-pressed="false" data-i18n="t4.poster">Poster</button>
+                  <button type="button" data-v="mug" aria-pressed="false" data-i18n="t4.mug">Mug</button>
+                </div>
+                <div class="field" style="margin-top:2px">
+                  <span class="flab" data-i18n="t4.unit">Type in</span>
+                  <div class="seg seg-wide" id="t4Unit" role="group" aria-label="Unit">
+                    <button type="button" data-v="in" aria-pressed="true">inch</button>
+                    <button type="button" data-v="cm" aria-pressed="false">cm</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rail-card">
+                <h4 data-i18n="t4.card">Card</h4>
+                <div class="field"><label for="t4Shop" data-i18n="t4.shopName">Shop name</label><input class="inp inp-sm" type="text" id="t4Shop" maxlength="34" autocomplete="off" value="Your Shop Name"></div>
+                <div class="field"><label for="t4Title" data-i18n="t4.cardTitle">Card title</label><input class="inp inp-sm" type="text" id="t4Title" maxlength="40" autocomplete="off" value="Size &amp; Care"></div>
+                <div class="field">
+                  <span class="flab" data-i18n="t4.theme">Theme</span>
+                  <div class="theme-row" id="t4Theme" role="group" aria-label="Theme">
+                    <button type="button" class="theme-btn" data-v="cream" aria-pressed="true"><i style="background:#FAF7F1"></i><span data-i18n="t4.cream">Cream</span></button>
+                    <button type="button" class="theme-btn" data-v="white" aria-pressed="false"><i style="background:#FFFFFF"></i><span data-i18n="t4.white">White</span></button>
+                    <button type="button" class="theme-btn" data-v="charcoal" aria-pressed="false"><i style="background:#1F1D1A"></i><span data-i18n="t4.charcoal">Charcoal</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rail-card">
+                <h4 data-i18n="t4.care">Care symbols</h4>
+                <div class="care-grid" id="t4Care" role="group" aria-label="Care symbols"></div>
+              </div>
+            </aside>
+
+            <div class="main-col">
+              <div class="tool-grid t4-inner">
+                <div class="rail-card" style="gap:10px">
+                  <h4 data-i18n="t4.rows">Measurements</h4>
+                  <div class="size-head"><span></span><span>inch</span><span></span><span>cm</span></div>
+                  <div class="size-rows" id="t4Rows"></div>
+                  <p class="kbd-hint" data-i18n="t4.convNote">One inch is exactly 2.54 cm. Both columns are written on the card.</p>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                  <div class="stage" style="min-height:auto;padding:14px;background:var(--paper-2)"><canvas id="t4Canvas" width="1080" height="1080" style="box-shadow:0 16px 34px -20px rgba(28,27,24,.45)"></canvas></div>
+                  <div class="action-row">
+                    <button class="btn btn-primary" id="t4Dl" data-i18n="t4.dl">Download card · PNG 1080</button>
+                  </div>
+                  <p class="limit-line" id="t4Limit"><svg aria-hidden="true" style="width:11px;height:11px"><use href="#i-shield"/></svg><span></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="promo">
+            <span class="promo-ic"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <div class="promo-txt">
+              <b data-i18n="promo.title">This tool is free for good. The repeat work sits in three PRO tools.</b>
+              <p data-i18n="promo.body">Five print ratios in one ZIP, a 4×6 QR label for every order, and 30-photo batches are part of the launch pass. CSV Bridge and this size card stay free, pass or not.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-pro-open data-i18n="promo.cta">See what PRO adds</button>
+          </div>
+        </section>
+
+        <!-- ================= TAB 5: PHOTOS ================= -->
+        <section class="panel" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo" data-panel="photo" hidden>
+          <div class="tool-head">
+            <div class="th-copy">
+              <h3><span data-i18n="t5.title">Batch photo sorter</span></h3>
+              <p data-i18n="t5.sub">Turn a messy camera-roll batch into listing photos: rotate in one press, paint over price tags and labels with a mosaic brush, split the batch into item groups, and get files named item-01_1.jpg, item-01_2.jpg and so on.</p>
+            </div>
+            <div class="th-side"><span class="chip chip-local"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="local.badge">Local only</span></span><span class="chip chip-free" data-i18n="t5.freeChip">8 photos free</span><span class="chip" data-i18n="t5.proChip">PRO: 30 + ZIP</span></div>
+          </div>
+
+          <div class="dz" id="t5Drop" style="margin-bottom:12px">
+            <div class="dz-icon"><svg aria-hidden="true"><use href="#i-photo"/></svg></div>
+            <b data-i18n="t5.dropTitle">Drop product photos here</b>
+            <p data-i18n="t5.dropSub">JPG, PNG or WEBP · as many as your plan allows at once</p>
+            <div class="row-act">
+              <button class="btn btn-primary btn-sm" id="t5Choose" data-i18n="t5.choose">Choose photos</button>
+              <button class="btn btn-outline btn-sm" id="t5Sample" data-i18n="t5.sample">Add 3 sample photos</button>
+            </div>
+            <p class="dz-privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg><span data-i18n="t1.privacy">Decoded in this tab, never uploaded</span></p>
+            <input type="file" id="t5File" accept="image/*" multiple hidden>
+          </div>
+
+          <div id="t5Work" hidden>
+            <div class="tool-grid" style="grid-template-columns:minmax(0,1fr) 320px">
+              <div class="main-col">
+                <div class="photo-grid" id="t5Grid"></div>
+                <div class="stage-bar" style="margin-top:6px">
+                  <div class="stage-title" id="t5SelName">-</div>
+                  <span class="seg" id="t5Rot" role="group" aria-label="Rotate">
+                    <button type="button" data-v="left" data-i18n="t5.rotL">↺ 90°</button>
+                    <button type="button" data-v="right" data-i18n="t5.rotR">↻ 90°</button>
+                  </span>
+                </div>
+                <div class="edit-canvas-wrap"><canvas id="t5Canvas" width="600" height="400"></canvas></div>
+                <div class="action-row">
+                  <div class="seg" id="t5BrushToggle" role="group" aria-label="Brush">
+                    <button type="button" data-v="on" aria-pressed="true" data-i18n="t5.brushOn">Mosaic brush</button>
+                    <button type="button" data-v="off" aria-pressed="false" data-i18n="t5.brushOff">Off</button>
+                  </div>
+                  <div class="range-row" style="max-width:170px"><input type="range" id="t5Brush" min="4" max="28" value="12" aria-label="Brush size"><output id="t5BrushOut">12</output></div>
+                  <button class="btn btn-outline btn-xs" id="t5Undo" data-i18n="t5.undo">Undo stroke</button>
+                  <button class="btn btn-outline btn-xs" id="t5Clear" data-i18n="t5.clear">Clear mosaic</button>
+                </div>
+                <p class="kbd-hint" data-i18n="t5.brushHint">Paint over a price tag or label with the mouse or a finger. The mosaic stays in the exported photo.</p>
+              </div>
+
+              <div class="rail">
+                <div class="rail-card">
+                  <h4 data-i18n="t5.naming">File naming</h4>
+                  <div class="field"><label for="t5Prefix" data-i18n="t5.prefix">Prefix</label><input class="inp inp-sm" type="text" id="t5Prefix" maxlength="20" autocomplete="off" value="item"></div>
+                  <p class="rail-note" id="t5SampleName">item-01_1.jpg</p>
+                  <div class="action-row">
+                    <button class="btn btn-outline btn-xs" id="t5NewGroup" data-i18n="t5.newGroup">New item group</button>
+                    <button class="btn btn-outline btn-xs" id="t5RotAll" data-i18n="t5.rotAll">Rotate all 90°</button>
+                  </div>
+                  <p class="kbd-hint" id="t5Count"></p>
+                </div>
+                <div class="rail-card">
+                  <h4 data-i18n="t5.dl">Download</h4>
+                  <div class="field">
+                    <span class="flab" data-i18n="t5.resize">Resize</span>
+                    <div class="seg seg-wide" id="t5Resize" role="group" aria-label="Export size">
+                      <button type="button" data-v="2000" aria-pressed="true">2000 px</button>
+                      <button type="button" data-v="1500" aria-pressed="false">1500 px</button>
+                      <button type="button" data-v="orig" aria-pressed="false" data-i18n="t5.original">Original</button>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <span class="flab" data-i18n="t5.quality">JPG quality</span>
+                    <div class="seg seg-wide" id="t5Quality" role="group" aria-label="JPG quality">
+                      <button type="button" data-v="92" aria-pressed="true">92</button>
+                      <button type="button" data-v="80" aria-pressed="false">80</button>
+                      <button type="button" data-v="70" aria-pressed="false">70</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary btn-block" id="t5DlZip" data-i18n="t5.dlZipAll">Download all · ZIP</button>
+                  <button class="btn btn-outline btn-block btn-sm" id="t5DlOne" data-i18n="t5.dlOne">This photo only</button>
+                  <p class="fine" data-i18n="t5.sizeNote">2000 px is the long side Etsy asks for. 1500 px keeps Etsy listing photos light; Original keeps your camera file size.</p>
+                </div>
+                <div class="rail-card">
+                  <h4 data-i18n="t5.list">Batch order</h4>
+                  <div class="order-list" id="t5List"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="cmp.eyebrow">What's included</span>
+        <h2 data-i18n="cmp.h2">The free plan finishes real listings.</h2>
+        <p data-i18n="cmp.p">CSV Bridge and the size-and-care card are free for everyone, with no cap. The print pack, the QR cards and the photo sorter each give you one free file; the launch pass lifts those limits. No trial clock, no credits, no account.</p>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp-row head"><div data-i18n="cmp.th">What you get</div><div data-i18n="cmp.free">Free</div><div data-i18n="cmp.pro">Launch pass</div></div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r1">Print pack</span><small data-i18n="cmp.r1s">5 ratios at 300 DPI</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r1f">2:3 file only</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r1p">All five + ZIP</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r2">Listing images</span><small data-i18n="cmp.r2s">preview + framed room mockup</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r2f">On screen</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r2p">Saved to file</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r3">CSV Bridge</span><small data-i18n="cmp.r3s">eBay · Etsy → Shopify</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r3f">Unlimited, free</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r3p">Same, still free</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r4">QR thank-you card</span><small data-i18n="cmp.r4s">A6 card or 4×6 label with shop QR</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r4f">1 card</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r4p">Order CSV → A4 or 4×6 labels</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r5">Size &amp; care card</span><small data-i18n="cmp.r5s">1080 × 1080 PNG</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r5f">Every theme, unlimited</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r5p">Same, still free</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r6">Batch photo sorter</span><small data-i18n="cmp.r6s">Rotate · mosaic · rename</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r6f">8 photos</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r6p">30 photos + ZIP</span></div>
+        </div>
+        <div class="cmp-row">
+          <div class="t"><span data-i18n="cmp.r7">Price</span><small data-i18n="cmp.r7s">One payment, no renewal</small></div>
+          <div class="v"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cmp.r7f">$0 / 0원</span></div>
+          <div class="v pro"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="cmpProPrice">$19</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="feat.eyebrow">Why these five</span>
+        <h2 data-i18n="feat.h2">The jobs that eat a listing afternoon.</h2>
+        <p data-i18n="feat.p">Each tab replaces a folder of half-finished files with one export. They share a language switch, a licence, and the same promise: your files stay on your device.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-print"/></svg></span>
+          <h3 data-i18n="feat.f1t">One artwork, five print ratios</h3>
+          <p data-i18n="feat.f1p">2:3, 3:4, 4:5, ISO and 11:14 at 300 DPI, cropped or padded your way, with a watermarked preview and a framed room mockup for the gallery.</p>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-table"/></svg></span>
+          <h3 data-i18n="feat.f2t">Marketplace CSV, rewritten</h3>
+          <p data-i18n="feat.f2p">eBay and Etsy export columns matched to Shopify's product CSV, with the price and stock carried across and a row-by-row preview.</p>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+          <h3 data-i18n="feat.f3t">A QR that brings them back</h3>
+          <p data-i18n="feat.f3p">Your shop link becomes a scannable QR on a printed thank-you card, with a next-order discount and the buyer's personalization note so the right item gets packed.</p>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-ruler"/></svg></span>
+          <h3 data-i18n="feat.f4t">Inches and centimetres, both</h3>
+          <p data-i18n="feat.f4p">Type one side and the other follows, then export a size-and-care card with washing symbols buyers can read at a glance.</p>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-photo"/></svg></span>
+          <h3 data-i18n="feat.f5t">Thirty photos, sorted</h3>
+          <p data-i18n="feat.f5p">Rotate a whole batch, mosaic over price tags, split it into item groups and download files already named in posting order.</p>
+        </div>
+        <div class="feat">
+          <span class="fi"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3 data-i18n="feat.f6t">Nothing leaves the tab</h3>
+          <p data-i18n="feat.f6p">No account, no analytics, no upload step. Close the page and the files are gone from memory; the only copy is the one you downloaded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="price.eyebrow">Pricing</span>
+        <h2 data-i18n="price.h2">Free to use. One payment to lift the limits.</h2>
+        <p data-i18n="price.p">CSV Bridge and the size-and-care card are free for everyone. The launch pass lifts the caps on the three tools that repeat every week: print packs, QR cards and photo batches. One payment, no subscription.</p>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="pc-plan" data-i18n="price.freePlan">Free</div>
+          <div class="price"><span class="amt" id="priceFree">$0</span><span class="per" data-i18n="price.forever">forever</span></div>
+          <p class="pc-sub" data-i18n="price.freeSub">Everything you need to finish one small listing today.</p>
+          <ul class="feature-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f1">2:3 print file at 300 DPI</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f2">Watermarked preview and framed mockup on screen</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f3">CSV Bridge: every row, free</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f4">Size &amp; care cards: every theme, free</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f5">One QR card: A4 sheet or 4×6 label</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.f6">Eight photos in the batch sorter</span></li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#app" data-i18n="price.freeCta">Start with the free tools</a>
+        </div>
+
+        <div class="price-card pro">
+          <span class="chip pro-ribbon" data-i18n="price.ribbon">Launch price</span>
+          <div class="pc-plan" data-i18n="price.proPlan">Lifetime launch pass</div>
+          <div class="price">
+            <span class="was" id="priceWas">$39</span>
+            <span class="amt" id="priceNow">$19</span>
+            <span class="per" data-i18n="price.once">one time</span>
+          </div>
+          <p class="pc-sub" data-i18n="price.proSub">Unlocks every tab on this browser, for as long as the pass exists.</p>
+          <div class="launch-badge">
+            <svg aria-hidden="true"><use href="#i-info"/></svg>
+            <span id="priceBadge" data-i18n="price.badge">Launch Price $19 · Regular $39 (Price increasing soon)</span>
+          </div>
+          <ul class="feature-list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p1">All five print ratios plus the framed mockup, one ZIP</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p2">2000 px watermarked preview and framed mockup saved to file</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p3">Crop offset per ratio, so faces and text keep their place</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p4">Order CSV → A4 sheets or 4×6 thank-you cards</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p5">30 photos per batch, one ZIP</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p6">CSV Bridge and size cards stay free for everyone</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="price.p7">The same key on any browser you use</span></li>
+          </ul>
+          <button class="btn btn-primary btn-block" id="buyBtn" data-i18n="price.proCta">Get the launch pass ($19)</button>
+        </div>
+      </div>
+      <p class="price-note" data-i18n="price.note">Files you make are yours to sell. The licence covers artwork and photos you own or have permission to use, and it does not grant rights to another seller's images or text.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
+        <h2 data-i18n="faq.h2">Questions sellers ask first.</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq.q1">Do my photos and order files get uploaded?</summary>
+          <div class="faq-a" data-i18n="faq.a1">No. Every tool reads the file with the browser's own file, image and canvas APIs. There is no server, no account and no upload step, so nothing leaves your device. Once the page has loaded you can switch the internet off and keep working.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Which columns does the CSV conversion use?</summary>
+          <div class="faq-a" data-i18n="faq.a2">The converter looks for eBay and Etsy export headers (title, SKU, price, quantity, description, images, tags and variation details) and writes Shopify's product CSV columns. Marketplace exports change from time to time, so the preview shows exactly which columns were matched and which rows were skipped before you download.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">Will the QR code actually scan?</summary>
+          <div class="faq-a" data-i18n="faq.a3">Yes. It is a standard QR code, encoded in this page without any outside library. Scan the card on your screen with your own phone before printing a batch, because printer density and paper change how a scanner reads it.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">What does the launch pass include?</summary>
+          <div class="faq-a" data-i18n="faq.a4">The three repeat-work tools open without limits: all seven print files (five ratios, the watermarked preview and the framed mockup) in one ZIP, A4 sheets or 4×6 thank-you cards from a whole order file, and 30 photos per batch. CSV Bridge and the size-and-care cards are free for everyone, pass or not. It is one payment, and the key is stored in the browser you enter it in.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">How do I get and enter a key?</summary>
+          <div class="faq-a" data-i18n="faq.a5">A key looks like <code>SELLER-PRO-26</code>. Open the PRO window from any locked button, paste the key and press Unlock. It saves to this browser only, so keep the receipt. You can enter the same key in another browser whenever you need it.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">What happens to the price later?</summary>
+          <div class="faq-a" data-i18n="faq.a6">The launch pass is $19, regular price $39. The launch price goes up soon. Payment goes through Gumroad in US dollars and your card converts it to your own currency. Whatever you pay now is what you pay, with no subscription and no renewal.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q7">Can I use it for clients' shops?</summary>
+          <div class="faq-a" data-i18n="faq.a7">Yes, for shops you run or work for. The files are yours to publish, but the licence does not give you rights to artwork, photos or product text you did not create or license, and each marketplace has its own rules about digital downloads.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q8">Does it work on a phone?</summary>
+          <div class="faq-a" data-i18n="faq.a8">The interface fits a 390 px phone screen and every tool opens there, but large batches are easier on a desktop. Files are built at full resolution either way, so a phone export is the same file a laptop would make.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q9">Does the export really make my file 300 DPI?</summary>
+          <div class="faq-a" data-i18n="faq.a9">The exporter writes a 300 DPI resolution value into the JPEG's file information so a print shop knows which physical size the file is meant for. It does not add pixels. If your artwork is smaller than the size you are printing, the print stays soft whatever the tag says, so start from artwork big enough for your largest size (about 4800 × 6000 px for a 16 × 20 in print).</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q10">Is the 4×6 layout a shipping label?</summary>
+          <div class="faq-a" data-i18n="faq.a10">No. The 4×6 sheet is a thank-you card / packing slip template you print and put in the parcel with the item: a note, care instructions, a reorder code. It is not a carrier label: there is no barcode, address block or carrier field, and no postal service will take it as shipping. Use the label your carrier (or Etsy / Shopify) issues for postage.</div>
+        </details>
+        <details>
+          <summary data-i18n="faq.q11">What does “unlimited” actually mean?</summary>
+          <div class="faq-a" data-i18n="faq.a11">CSV Bridge and the size-and-care cards have no row limit, no export limit and no daily cap, on the free plan too. The real ceiling is the memory your browser gives the tab: a very large order file or a batch of heavy photos can slow the page down or run out of memory. If that happens, split the file and run it in parts. Nothing is uploaded, so nothing is lost.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" style="width:24px;height:24px">
+        <rect width="32" height="32" rx="9" fill="#1E4B3A"/>
+        <rect x="7" y="7" width="7.4" height="7.4" rx="1.4" fill="#fff"/>
+        <rect x="17.6" y="7" width="7.4" height="7.4" rx="1.4" fill="#fff" opacity=".45"/>
+        <rect x="7" y="17.6" width="7.4" height="7.4" rx="1.4" fill="#fff" opacity=".45"/>
+        <rect x="17.6" y="17.6" width="7.4" height="7.4" rx="1.4" fill="#fff"/>
+      </svg>
+      <span><b>SellerKit</b> <span class="brand-sub" data-i18n="brand.global">Global</span></span>
+    </a>
+    <p class="foot-note" data-i18n="foot.note">Five tools for marketplace sellers. Everything runs in your browser, in English or Korean.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#app" data-i18n="nav.tools">The five tools</a>
+      <a href="#compare" data-i18n="nav.compare">What's included</a>
+      <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <nav class="dir-badges" aria-label="Directory listings">
+      <a class="dir-badge-tiku" href="https://tikulaunch.com/p/sellerkit-global" target="_blank" rel="noopener" aria-label="Featured on TikuLaunch">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" role="img" aria-label="FEATURED ON TikuLaunch">
+      <rect x="5" y="5" width="202" height="48" rx="6" fill="#1E1B2E"/>
+      <rect x="2" y="2" width="202" height="48" rx="6" fill="#FFF7E6" stroke="#1E1B2E" stroke-width="2.5"/>
+      <g transform="translate(10,7.5) scale(0.62)">
+      <rect x="7" y="7" width="52" height="52" rx="14" fill="#1E1B2E"/>
+      <rect x="3" y="3" width="52" height="52" rx="14" fill="#2EC4B6" stroke="#1E1B2E" stroke-width="4"/>
+      <polygon points="12,26 16,8 28,21" fill="#FF5DA2" stroke="#1E1B2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="46,26 42,8 30,21" fill="#FF5DA2" stroke="#1E1B2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="11,26 29,18 47,26 42,44 29,51 16,44" fill="#FFE45C" stroke="#1E1B2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <polygon points="16,33 42,33 39,42 29,49 19,42" fill="#FFFFFF" stroke="#1E1B2E" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="16" y="24" width="26" height="8.5" rx="4" fill="#FF5DA2" stroke="#1E1B2E" stroke-width="3"/>
+      <circle cx="29" cy="43" r="3" fill="#1E1B2E"/>
+      </g>
+      <text x="54" y="20" font-family="Poppins, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#57516E">FEATURED ON</text>
+      <text x="54" y="40" font-family="Poppins, Arial, sans-serif" font-size="18" font-weight="800" fill="#1E1B2E">Tiku</text>
+      <rect x="101" y="26" width="70" height="21" rx="4" fill="#1E1B2E"/>
+      <rect x="99" y="24" width="70" height="21" rx="4" fill="#FFE45C" stroke="#1E1B2E" stroke-width="2"/>
+      <text x="134.0" y="39.5" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="800" fill="#1E1B2E">Launch</text>
+        </svg>
+      </a>
+    </nav>
+    <p class="copy" data-i18n="foot.copy">© 2026 SellerKit Global. Files you make are yours; the artwork inside them must be yours too.</p>
+  </div>
+</footer>
+
+<!-- ============ PRO MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="proTitle" aria-describedby="proSub" tabindex="-1">
+    <button class="modal-x" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <span class="eyebrow" data-i18n="modal.eyebrow">Lifetime launch pass</span>
+    <h2 id="proTitle" data-i18n="modal.title">Every tab, one payment.</h2>
+    <p class="modal-sub" id="proSub" data-i18n="modal.sub">All five tools open on this browser. No subscription, no renewal.</p>
+    <div class="modal-prices">
+      <span class="was" id="modalWas">$39</span>
+      <strong id="modalNow">$19</strong>
+      <span data-i18n="modal.per">one time</span>
+    </div>
+    <div class="launch-badge" style="margin-top:10px">
+      <svg aria-hidden="true"><use href="#i-info"/></svg>
+      <span id="modalBadge" data-i18n="price.badge">Launch Price $19 · Regular $39 (Price increasing soon)</span>
+    </div>
+    <ul class="pro-list">
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="modal.l1">All five print ratios, six files in one ZIP</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="modal.l2">2000 px watermarked preview, saved</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="modal.l3">Order CSV → A4 sheets or 4×6 thank-you cards</span></li>
+      <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="modal.l4">30 photos per batch, one ZIP</span></li>
+    </ul>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="modal.checkout">Continue to Gumroad checkout ($19)</button>
+    <p class="checkout-note" id="checkoutNote" role="status"></p>
+    <div class="modal-divider" data-i18n="modal.haveKey">Already have a key?</div>
+    <div class="key-field">
+      <label for="licenseInput" class="sr">License key</label>
+      <input type="text" id="licenseInput" placeholder="SELLER-PRO-XX" autocomplete="off" spellcheck="false">
+      <button class="btn btn-outline" id="licenseBtn" data-i18n="modal.unlock">Unlock</button>
+    </div>
+    <p class="msg" id="licenseMsg" role="status"></p>
+    <p class="demo-hint" id="demoHint" hidden>Demo code: <code>SELLER-PRO-26</code></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
