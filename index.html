@@ -479,6 +479,11 @@ table.grid .cell-h{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-
 .foot-links{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto;font-size:12px;color:var(--muted)}
 .foot-links a:hover{color:var(--ink)}
 .copy{width:100%;font-size:11px;color:var(--faint);margin-top:8px}
+.dir-badges{display:flex;flex-wrap:wrap;align-items:center;gap:7px;width:100%;margin-top:2px}
+.dir-badges-label{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.dir-badge{display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 8px;border:1px solid var(--line-2);border-radius:999px;font-size:11px;line-height:1;color:var(--muted);text-decoration:none;transition:color .15s,border-color .15s}
+.dir-badge svg{width:9px;height:9px;opacity:.75}
+.dir-badge:hover{color:var(--ink);border-color:currentColor}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -1651,6 +1656,11 @@ body.modal-open{overflow:hidden}
       <a href="#compare" data-i18n="nav.compare">What's included</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
+    </nav>
+    <nav class="dir-badges" aria-label="Directory listings">
+      <span class="dir-badges-label">Featured on</span>
+      <a class="dir-badge" href="https://earlyhunt.com/" target="_blank" rel="noopener">EarlyHunt<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.5 3.2h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="dir-badge" href="https://tikulaunch.com/" target="_blank" rel="noopener">TikuLaunch<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8 8.8 3.2M4.5 3.2h4.3v4.3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <p class="copy" data-i18n="foot.copy">© 2026 SellerKit Global. Files you make are yours; the artwork inside them must be yours too.</p>
   </div>
