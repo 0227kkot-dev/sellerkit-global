@@ -61,11 +61,33 @@
     };
   }
 
+  /* The QR carries the shop link only. Etsy ignores ?code= parameters, so a
+     discount code is printed on the card as text and the buyer types it at checkout. */
   function qrPayload(){
+    return st3.url || '';
+  }
+
+  /* Etsy's policy: an Etsy seller may not send Etsy buyers off-platform for a
+     purchase or an external discount. Warn when the link is not an Etsy page. */
+  function offEtsyHost(){
     if (!st3.url) return '';
-    var parts = [st3.url];
-    if (st3.code) parts.push('code=' + st3.code);
-    return parts.join(st3.url.indexOf('?') >= 0 ? '&' : '?');
+    var host = '';
+    try { host = new URL(st3.url).hostname.toLowerCase(); } catch (e) { return ''; }
+    if (!host) return '';
+    if (host === 'etsy.com' || /\.etsy\.com$/.test(host)) return '';
+    return host;
+  }
+  function sync3Policy(){
+    var el = $('#t3Policy');
+    if (!el) return;
+    var host = offEtsyHost();
+    if (host){
+      el.textContent = t('t3.offEtsy', { host: host });
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
   }
 
   /* 4 x 6 in at 300 DPI: 1200 x 1800 px, monochrome-friendly for thermal printers */
@@ -366,6 +388,7 @@
 
   function render3(){
     readForm3();
+    sync3Policy();
     var order = currentOrder();
     var label = st3.format === 'label';
     var full = $('#cardCanvas');
@@ -591,13 +614,13 @@
     });
     $('#t3Msg').value = t('t3.msgPh');
     $('#t3Shop').value = LANG === 'ko' ? '내 스토어' : 'Your Shop Name';
-    $('#t3Code').value = 'THANKYOU15';
+    $('#t3Code').value = 'THANKYOU10';
     /* sample order so the card is complete on first open; replace with real data */
     $('#t3Customer').value = 'Sarah M.';
     $('#t3Item').value = 'Custom name print, A4';
     $('#t3Memo').value = 'Name: Emma · Font: serif · Colour: sage';
     $('#t3OrderId').value = 'ETSY-1042';
-    $('#t3Url').value = 'https://www.etsy.com/your-shop/reviews';
+    $('#t3Url').value = 'https://www.etsy.com/shop/YourShopName';
     sync3Samples();
     render3();
   }
@@ -645,13 +668,24 @@
   }
   function render4Rows(){
     var host = $('#t4Rows');
+    var cmFirst = st4.unit === 'cm';
+    var firstU = cmFirst ? 'cm' : 'in';
+    var secondU = cmFirst ? 'in' : 'cm';
+    var head = $('#t4Head');
+    if (head){
+      var cells = head.children;
+      if (cells[1]) cells[1].textContent = t(firstU === 'in' ? 't4.unitIn' : 't4.unitCm');
+      if (cells[3]) cells[3].textContent = t(secondU === 'in' ? 't4.unitIn' : 't4.unitCm');
+    }
+    function val(inch, u){
+      return Math.round(inch * (u === 'cm' ? 254 : 100)) / 100;
+    }
     host.innerHTML = st4.rows.map(function(r, i){
-      var cm = r.inch * 2.54;
       return '<div class="size-row" data-i="' + i + '">' +
         '<span class="sl">' + t(r.key) + '</span>' +
-        '<input type="text" inputmode="decimal" data-u="in" value="' + (Math.round(r.inch * 100) / 100) + '" aria-label="' + t(r.key) + ' inch">' +
+        '<input type="text" inputmode="decimal" data-u="' + firstU + '" class="is-primary" value="' + val(r.inch, firstU) + '" aria-label="' + t(r.key) + ' ' + firstU + '">' +
         '<span class="u">=</span>' +
-        '<input type="text" inputmode="decimal" data-u="cm" value="' + (Math.round(cm * 100) / 100) + '" aria-label="' + t(r.key) + ' cm">' +
+        '<input type="text" inputmode="decimal" data-u="' + secondU + '" value="' + val(r.inch, secondU) + '" aria-label="' + t(r.key) + ' ' + secondU + '">' +
         '</div>';
     }).join('');
     $$('.size-row input', host).forEach(function(inp){
@@ -790,9 +824,12 @@
       ctx.fillText(fitLine(ctx, t(r.key), labelW), M, y + 40);
       ctx.textAlign = 'right';
       ctx.font = '600 32px ' + SANS;
-      ctx.fillText((Math.round(r.inch * 100) / 100) + ' in', W - M - 300, y + 40);
+      var prim = st4.unit === 'cm'
+        ? { v: (Math.round(r.inch * 254) / 100) + ' cm', v2: (Math.round(r.inch * 100) / 100) + ' in' }
+        : { v: (Math.round(r.inch * 100) / 100) + ' in', v2: (Math.round(r.inch * 254) / 100) + ' cm' };
+      ctx.fillText(prim.v, W - M - 300, y + 40);
       ctx.fillStyle = c.soft;
-      ctx.fillText((Math.round(r.inch * 254) / 100) + ' cm', W - M, y + 40);
+      ctx.fillText(prim.v2, W - M, y + 40);
       ctx.strokeStyle = c.line; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(M, y + 64); ctx.lineTo(W - M, y + 64); ctx.stroke();
     });
@@ -849,6 +886,16 @@
     }).catch(function(e){ console.error(e); SK.toast(t('toast.err'), true); });
   }
 
+  /* the placeholder shop name follows the interface language until the seller types their own */
+  function sync4Shop(){
+    var el = $('#t4Shop');
+    if (!el) return;
+    var cur = (el.value || '').trim();
+    if (!cur || cur === 'Your Shop Name' || cur === '내 스토어'){
+      el.value = LANG === 'ko' ? '내 스토어' : 'Your Shop Name';
+    }
+  }
+
   function sync4Theme(){
     $$('#t4Theme button').forEach(function(x){
       x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === st4.theme));
@@ -867,6 +914,8 @@
       b.addEventListener('click', function(){
         st4.unit = b.getAttribute('data-v');
         $$('#t4Unit button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        render4Rows();
+        draw4();
       });
     });
     $$('#t4Theme button').forEach(function(b){
@@ -1136,18 +1185,28 @@
     if (!SK.isPro()){ SK.openModal(); return; }
     var btn = $('#t5DlZip');
     btn.disabled = true;
+    var total = st5.items.length;
+    var label = btn.textContent;
     var files = [], chain = Promise.resolve();
-    st5.items.forEach(function(it){
-      chain = chain.then(function(){ return export5Item(it, st5.maxSide); })
+    function paintYield(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+    st5.items.forEach(function(it, i){
+      chain = chain.then(function(){
+        /* show which photo is being saved, then let the browser paint it */
+        btn.textContent = t('t5.packing', { i: i + 1, n: total });
+        return paintYield();
+      }).then(function(){ return export5Item(it, st5.maxSide); })
         .then(function(blob){ return blob.arrayBuffer(); })
         .then(function(buf){ files.push({ name: nameOf(it), bytes: new Uint8Array(buf) }); });
     });
     chain.then(function(){
+      btn.textContent = t('t5.packing', { i: total, n: total });
+      return paintYield();
+    }).then(function(){
       var name = 'listing-photos-' + files.length + '.zip';
       SK.saveBlob(SK.makeZip(files), name);
       SK.toast(t('t5.zipDone', { n: files.length, f: name }));
     }).catch(function(e){ console.error(e); SK.toast(t('toast.err'), true); })
-      .then(function(){ btn.disabled = false; });
+      .then(function(){ btn.disabled = false; btn.textContent = label; });
   }
 
   function wire5(){
@@ -1290,6 +1349,7 @@
      ======================================================== */
   function boot(){
     wire3(); wire4();
+    sync4Shop();
     st4.rows = PRESETS[st4.preset].map(function(r){ return { key: r.key, inch: r.inch }; });
     render4Rows(); draw4(); refresh4Limit();
     wire5();
@@ -1297,6 +1357,8 @@
 
     SK.onLang(function(){
       /* keep user-typed content, refresh derived labels */
+      sync3Policy();
+      sync4Shop();
       render4Care();
       render4Rows();
       refresh4Limit();
@@ -1315,7 +1377,8 @@
         if (!el) return;
         var cur = (el.value || '').trim();
         if (!cur || cur === prev[pair[1]] || cur === t('t3.sampleShop') ||
-            cur === 'Your Shop Name' || cur === '내 스토어' || cur === 'https://www.etsy.com/your-shop/reviews'){
+            cur === 'Your Shop Name' || cur === '내 스토어' || cur === 'https://www.etsy.com/your-shop/reviews' ||
+            cur === 'https://www.etsy.com/shop/YourShopName'){
           el.value = b[pair[1]] || '';
         }
       });

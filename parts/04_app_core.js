@@ -83,6 +83,18 @@ var SK = (function(){
   }
 
   /* ---------------------------------------------------------- text helpers */
+  /* break a single word that is wider than the line into character chunks,
+     so long links, codes and CJK text without spaces never run past the margin */
+  function breakWord(ctx, word, maxW){
+    var out = [], cur = '';
+    for (var i = 0; i < word.length; i++){
+      var test = cur + word[i];
+      if (cur && ctx.measureText(test).width > maxW){ out.push(cur); cur = word[i]; }
+      else cur = test;
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
   function wrapText(ctx, text, maxW, maxLines){
     var paras = String(text || '').split(/\n/);
     var lines = [];
@@ -91,9 +103,14 @@ var SK = (function(){
       if (!words.length){ lines.push(''); continue; }
       var line = '';
       for (var i = 0; i < words.length; i++){
-        var test = line ? line + ' ' + words[i] : words[i];
-        if (ctx.measureText(test).width <= maxW || !line){ line = test; }
-        else { lines.push(line); line = words[i]; }
+        var w = words[i];
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW){ line = test; continue; }
+        if (line){ lines.push(line); line = ''; }
+        if (ctx.measureText(w).width <= maxW){ line = w; continue; }
+        var chunks = breakWord(ctx, w, maxW);
+        for (var c = 0; c < chunks.length - 1; c++) lines.push(chunks[c]);
+        line = chunks[chunks.length - 1];
       }
       if (line) lines.push(line);
     }

@@ -676,23 +676,30 @@
     btn.disabled = true;
     var slug = SK.slugify(st1.name, 'artwork');
     var files = [], chain = Promise.resolve();
+    var TOTAL = 7;
+    /* setting the button text is not enough: the page has to get a frame before the
+       next canvas is drawn, or the browser shows nothing until the whole ZIP is done */
+    function paintYield(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+    function step(i){
+      btn.textContent = t('t1.packing', { i: i, n: TOTAL });
+      return paintYield();
+    }
     RATIOS.forEach(function(r, i){
-      chain = chain.then(function(){
-        btn.textContent = t('t1.packing', { i: i + 1 });
-        return new Promise(function(res){ setTimeout(res, 20); });
-      }).then(function(){ return export1Ratio(r); })
+      chain = chain.then(function(){ return step(i + 1); })
+      .then(function(){ return export1Ratio(r); })
       .then(function(blob){ return blob.arrayBuffer(); })
       .then(function(buf){ files.push({ name: exportName(r), bytes: new Uint8Array(buf) }); });
     });
-    chain.then(function(){
-      btn.textContent = t('t1.packing', { i: 6 });
+    chain.then(function(){ return step(6); })
+    .then(function(){
       var prev = draw1Preview(null, true);
       return SK.canvasToBlob(prev, 'image/jpeg', .9);
     }).then(function(blob){ return blob.arrayBuffer(); })
     .then(function(buf){ return SK.jpegDpi(buf, 300).buffer; })
     .then(function(buf){
       files.push({ name: slug + '_preview_2000x2000_300dpi.jpg', bytes: new Uint8Array(buf) });
-      btn.textContent = t('t1.packing', { i: 7 });
+      return step(7);
+    }).then(function(){
       var mock = draw1Mockup(null);
       return SK.canvasToBlob(mock, 'image/jpeg', .92);
     }).then(function(blob){ return blob.arrayBuffer(); })
@@ -966,9 +973,16 @@
         last.variants.push(variant);
       } else {
         var base = SK.slugify(title, 'product');
+        /* every generated handle goes into the map, so "Tote bag", "tote bag" and
+           "Tote bag 2" end up as tote-bag, tote-bag-2 and tote-bag-3, never twice */
         var handle = base;
-        if (handles[handle]){ handles[base]++; handle = base + '-' + handles[base]; }
-        else handles[handle] = 1;
+        if (handles[handle]){
+          var stem = base.replace(/-\d+$/, '') || base;
+          var n = 2;
+          handle = stem + '-' + n;
+          while (handles[handle]){ n++; handle = stem + '-' + n; }
+        }
+        handles[handle] = 1;
         products.push({
           title: title, handle: handle, desc: desc, vendor: vendor,
           category: cleanText(cell('category')), type: cleanText(cell('category')),

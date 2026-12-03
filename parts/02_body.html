@@ -169,7 +169,7 @@
             </label>
             <label class="bb-field bb-wide">
               <span data-i18n="brand.url">Shop URL</span>
-              <input class="inp inp-sm" id="brandUrl" type="url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/your-shop/reviews" data-i18n-ph="brand.urlPh">
+              <input class="inp inp-sm" id="brandUrl" type="url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/shop/YourShopName" data-i18n-ph="brand.urlPh">
             </label>
             <div class="bb-field">
               <span data-i18n="brand.accent">Accent</span>
@@ -457,9 +457,10 @@
               <div class="rail-card">
                 <h4 data-i18n="t3.shop">Shop details</h4>
                 <div class="field"><label for="t3Shop" data-i18n="t3.shopName">Shop name</label><input class="inp inp-sm" type="text" id="t3Shop" maxlength="40" autocomplete="off" value="Your Shop Name"></div>
-                <div class="field"><label for="t3Msg" data-i18n="t3.msg">Thank-you message</label><textarea class="inp inp-sm" id="t3Msg" rows="3" maxlength="220" data-i18n-ph="t3.msgPh">Thank you for your order. Every piece is packed by hand, so if anything is not right, message me and I will fix it.</textarea></div>
-                <div class="field"><label for="t3Code" data-i18n="t3.code">Discount code</label><input class="inp inp-sm" type="text" id="t3Code" maxlength="24" autocomplete="off" placeholder="THANKYOU15" style="text-transform:uppercase"></div>
-                <div class="field"><label for="t3Url" data-i18n="t3.url">Shop URL</label><input class="inp inp-sm" type="url" id="t3Url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/your-shop/reviews"></div>
+                <div class="field"><label for="t3Msg" data-i18n="t3.msg">Thank-you message</label><textarea class="inp inp-sm" id="t3Msg" rows="3" maxlength="220" data-i18n-ph="t3.msgPh">Thank you for your order! Scan the QR to visit our Etsy shop.</textarea></div>
+                <div class="field"><label for="t3Code" data-i18n="t3.code">Discount code</label><input class="inp inp-sm" type="text" id="t3Code" maxlength="24" autocomplete="off" placeholder="THANKYOU10" style="text-transform:uppercase"></div>
+                <div class="field"><label for="t3Url" data-i18n="t3.url">Shop URL</label><input class="inp inp-sm" type="url" id="t3Url" maxlength="300" autocomplete="off" placeholder="https://www.etsy.com/shop/YourShopName">
+                <p class="rail-note" id="t3Policy" role="status" hidden></p></div>
               </div>
 
               <div class="rail-card">
@@ -565,7 +566,7 @@
               <div class="tool-grid t4-inner">
                 <div class="rail-card" style="gap:10px">
                   <h4 data-i18n="t4.rows">Measurements</h4>
-                  <div class="size-head"><span></span><span>inch</span><span></span><span>cm</span></div>
+                  <div class="size-head" id="t4Head"><span></span><span>inch</span><span></span><span>cm</span></div>
                   <div class="size-rows" id="t4Rows"></div>
                   <p class="kbd-hint" data-i18n="t4.convNote">One inch is exactly 2.54 cm. Both columns are written on the card.</p>
                 </div>
